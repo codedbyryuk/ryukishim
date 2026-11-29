@@ -1,6 +1,7 @@
 "use client"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { Reveal } from "@/components/reveal";
 
 type Book = {
     title: string;
@@ -15,13 +16,13 @@ type Book = {
 const PAPER = "#e8ecef";
 
 const books: Book[] = [
-    { title: "Harry Potter: Philosopher's Stone",cover:"/books/harry-potter-1.jpg", author: "J.K Rowling", year: "2026", pages: 320, rating: 4, thought: "Slow start, worth it." },
-    { title: "Harry Potter: Chamber of Secrets",cover:"/books/harry-potter-2.jpg", author: "J.K Rowling", year: "2026", pages: 210, rating: 4, thought: "intense..." },
-    { title: "Harry Potter Prisoner of Azkaban",cover:"/books/harry-potter-3.jpg", author: "J.K Rowling", year: "2026", pages: 480, rating: 5, thought: "One of my favourites" },
-    { title: "Murder of Roger Ackroyd",cover:"/books/roger-ackroyd.webp", author: "Christie Agatha", year: "2026", pages: 290, rating: 4,thought:"Still reading"},
-    { title: "Murder on the Orient Express",cover:"/books/orient-express.webp", author: "Christie Agatha", year: "Haven't read", pages: 540, rating: 0},
-    { title: "And There Were None",cover:"/books/and-there-were-none.webp", author: "Christie Agatha", year: "Haven't read", pages: 180, rating: 0 },
-    { title: "Ikigai", author: "Author Seven",cover:"/books/ikigai.png", year: "2025", pages: 360, rating: 1,thought:"Overhyped, waste of money and time." },
+    { title: "Harry Potter: Philosopher's Stone", cover: "/books/harry-potter-1.jpg", author: "J.K Rowling", year: "2026", pages: 320, rating: 4, thought: "Slow start, worth it." },
+    { title: "Harry Potter: Chamber of Secrets", cover: "/books/harry-potter-2.jpg", author: "J.K Rowling", year: "2026", pages: 210, rating: 4, thought: "intense..." },
+    { title: "Harry Potter Prisoner of Azkaban", cover: "/books/harry-potter-3.jpg", author: "J.K Rowling", year: "2026", pages: 480, rating: 5, thought: "One of my favourites" },
+    { title: "Murder of Roger Ackroyd", cover: "/books/roger-ackroyd.webp", author: "Christie Agatha", year: "2026", pages: 290, rating: 4, thought: "Still reading" },
+    { title: "Murder on the Orient Express", cover: "/books/orient-express.webp", author: "Christie Agatha", year: "Haven't read", pages: 540, rating: 0 },
+    { title: "And There Were None", cover: "/books/and-there-were-none.webp", author: "Christie Agatha", year: "Haven't read", pages: 180, rating: 0 },
+    { title: "Ikigai", author: "Author Seven", cover: "/books/ikigai.png", year: "2025", pages: 360, rating: 1, thought: "Overhyped, waste of money and time." },
     { title: "Book title eight", author: "Author Eight", year: "2024", pages: 410, rating: 3 },
     { title: "Book title nine", author: "Author Nine", year: "2024", pages: 260, rating: 5 },
     { title: "Book title ten", author: "Author Ten", year: "2024", pages: 330, rating: 4 },
@@ -143,10 +144,12 @@ export function Books() {
     return (
         <section id="books" className="w-full py-6 px-4 md:px-10 flex flex-col gap-8 border-b-3 border-b-black">
             <div className="flex items-baseline gap-4">
-                <h2 className="text-[3rem] font-Sans-DM font-bold text-black">Books</h2>
+                <Reveal>
+                    <h2 className="text-[3rem] font-Sans-DM font-bold text-black">Books</h2>
+                </Reveal>
                 <span className="font-mono text-base text-black/50">{entries.length}</span>
             </div>
-
+            <Reveal>
             <div ref={wrapRef} className="w-full">
                 {rows.map((row, r) => (
                     <div
@@ -159,6 +162,7 @@ export function Books() {
                     </div>
                 ))}
             </div>
+            </Reveal>
 
             <AnimatePresence>
                 {current && (
@@ -191,7 +195,7 @@ export function Books() {
                                             src={current.cover}
                                             alt={current.title}
                                             draggable={false}
-                                            className="w-[200px] md:w-[240px] aspect-[2/3] object-cover border-2 border-black bg-white shadow-[7px_7px_0_#000]"
+                                            className=" w-[150px] sm:w-[200px] md:w-[240px] aspect-[2/3] object-cover border-2 border-black bg-white shadow-[7px_7px_0_#000]"
                                         />
                                     ) : (
                                         <div
@@ -210,7 +214,7 @@ export function Books() {
                                 <aside className="w-full flex-1 flex flex-col border-2 border-black bg-white font-mono text-sm text-black">
                                     <div className="p-4 border-b border-black">
                                         <p className="text-black/50">{current.no}</p>
-                                        <h3 className="mt-1 font-Sans-DM font-bold text-[1.6rem] leading-tight">{current.title}</h3>
+                                        <h3 className="mt-1 font-Sans-DM font-bold text-[1.3rem] md:text-[1.6rem] leading-tight">{current.title}</h3>
                                         <p className="mt-1 text-black/60">{current.author}</p>
                                     </div>
                                     <div className="flex justify-between px-4 py-3 border-b border-black">

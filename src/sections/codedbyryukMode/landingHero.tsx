@@ -8,6 +8,7 @@ import {
     useTransform,
     useReducedMotion,
 } from "framer-motion";
+import { RiseIn, Enter } from "@/components/reveal";
 
 
 const works = [
@@ -26,7 +27,7 @@ const currently = [
 ];
 
 
-const tools = ['Python', 'Javascipt', 'Typescipt', 'Java','Next.Js','React Native','GO','C/C++'];
+const tools = ['Python', 'Javascipt', 'Typescipt', 'Java', 'Next.Js', 'React Native', 'GO', 'C/C++'];
 
 const REVEAL_RADIUS = 180;
 
@@ -201,58 +202,63 @@ export function LandingHero() {
         <main className="w-full border-b-3 border-b-[#000] h-full">
             <div className="flex flex-col w-full items-center">
                 <div className="flex flex-col items-center justify-center pt-4 pb-14 md:pb-16">
-                    <h1
-                        aria-label="CODEDBYRYUK"
-                        className="font-Player2 text-[clamp(4rem,15vw,15rem)] tracking-[18px] text-center text-[#000] leading-none"
-                    >
-                        <motion.span
-                            ref={ref}
-                            className="relative inline-block cursor-pointer select-none"
-                            onPointerEnter={enter}
-                            onPointerMove={move}
-                            onPointerLeave={() => rawSize.set(0)}
+                    <RiseIn>
+                        <h1
+                            aria-label="CODEDBYRYUK"
+                            className="font-Player2 text-[clamp(4rem,15vw,15rem)] tracking-[18px] text-center text-[#000] leading-none"
                         >
-
                             <motion.span
-                                aria-hidden
-                                className="block whitespace-nowrap"
-                                style={{ maskImage: baseMask, WebkitMaskImage: baseMask }}
+                                ref={ref}
+                                className="relative inline-block cursor-pointer select-none"
+                                onPointerEnter={enter}
+                                onPointerMove={move}
+                                onPointerLeave={() => rawSize.set(0)}
                             >
-                                CODEDBYRYUK
-                            </motion.span>
+
+                                <motion.span
+                                    aria-hidden
+                                    className="block whitespace-nowrap"
+                                    style={{ maskImage: baseMask, WebkitMaskImage: baseMask }}
+                                >
+                                    CODEDBYRYUK
+                                </motion.span>
 
 
-                            <motion.span
-                                aria-hidden
-                                className="absolute inset-0 flex items-center justify-center whitespace-nowrap pointer-events-none"
-                                style={{ maskImage: revealMask, WebkitMaskImage: revealMask, color: "#affc41", backgroundColor: "#000" }}
-                            >
-                                FAHIM
+                                <motion.span
+                                    aria-hidden
+                                    className="absolute inset-0 flex items-center justify-center whitespace-nowrap pointer-events-none"
+                                    style={{ maskImage: revealMask, WebkitMaskImage: revealMask, color: "#affc41", backgroundColor: "#000" }}
+                                >
+                                    FAHIM
+                                </motion.span>
                             </motion.span>
-                        </motion.span>
-                    </h1>
-                    <p className="text-[#000] font-mono text-[1.1rem] md:text-[1.4rem] text-center px-4">- Things I build, break, and fix -</p>
+                        </h1>
+                    </RiseIn>
+                    <Enter delay={0.4}>
+                        <p className="text-[#000] font-mono text-[1.1rem] md:text-[1.4rem] text-center px-4">- Things I build, break, and fix -</p>
+                    </Enter>
                 </div>
 
+                <Enter delay={0.5} y={40} className="w-full">
+                    <section className="relative w-full border-t-2 border-[#000]">
+                        <div className="grid grid-cols-1 md:grid-cols-[1fr_1.25fr_1fr] [&>*]:border-[#000] [&>*]:border-b-2 md:[&>*]:border-b-0 md:[&>*]:border-r-2 [&>*:last-child]:border-b-0 md:[&>*:last-child]:border-r-0">
+                            <CurrentlyBlock />
+                            <ArtworkBlock />
+                            <ToolsBlock />
+                        </div>
 
-                <section className="relative w-full border-t-2 border-[#000]">
-                    <div className="grid grid-cols-1 md:grid-cols-[1fr_1.25fr_1fr] [&>*]:border-[#000] [&>*]:border-b-2 md:[&>*]:border-b-0 md:[&>*]:border-r-2 [&>*:last-child]:border-b-0 md:[&>*:last-child]:border-r-0">
-                        <CurrentlyBlock />
-                        <ArtworkBlock />
-                        <ToolsBlock />
-                    </div>
 
-
-                    <Sticker className="w-12 h-12 md:w-[72px] md:h-[72px] -top-6 md:-top-9 left-[6%] -rotate-12">
-                        <Star />
-                    </Sticker>
-                    <Sticker className="w-16 h-12 md:w-24 md:h-[72px] -top-6 md:-top-9 right-[8%] rotate-6">
-                        <Scribble />
-                    </Sticker>
-                    <Sticker className="hidden md:block w-24 h-16 -top-8 left-[46%] -rotate-3">
-                        <Arrow />
-                    </Sticker>
-                </section>
+                        <Sticker className="w-12 h-12 md:w-[72px] md:h-[72px] -top-6 md:-top-9 left-[6%] -rotate-12">
+                            <Star />
+                        </Sticker>
+                        <Sticker className="w-16 h-12 md:w-24 md:h-[72px] -top-6 md:-top-9 right-[8%] rotate-6">
+                            <Scribble />
+                        </Sticker>
+                        <Sticker className="hidden md:block w-24 h-16 -top-8 left-[46%] -rotate-3">
+                            <Arrow />
+                        </Sticker>
+                    </section>
+                </Enter>
             </div>
         </main>
     )

@@ -138,7 +138,7 @@ export function SlidingPuzzle({ image = "/photos/art1.jfif" }: { image?: string 
                     />
                 </div>
 
-                <div className="flex items-center justify-between font-mono text-sm text-black">
+                <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-sm text-black">
                     <span>{done ? `solved in ${moves} moves` : `moves ${moves}`}</span>
                     <div className="flex gap-2">
                         <button

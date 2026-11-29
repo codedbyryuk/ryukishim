@@ -8,7 +8,7 @@ import {
     useTransform,
     useReducedMotion,
 } from "framer-motion";
-
+import { RiseIn, Enter } from "@/components/reveal";
 
 const works = [
     { title: 'Golden hour', year: '2026', image: '/photos/art2.jfif' },
@@ -101,21 +101,21 @@ function CurrentlyBlock() {
 function ArtworkBlock() {
     const reduce = useReducedMotion();
     const [active, setActive] = useState(0);
- 
-    
+
+
     useEffect(() => {
         const id = setInterval(() => setActive((i) => (i + 1) % works.length), 4000);
         return () => clearInterval(id);
     }, []);
- 
+
     const current = works[active];
- 
+
     return (
         <div className="p-6 md:p-8 flex items-center justify-center">
             <motion.figure
                 whileHover={{ rotate: 0 }}
                 initial={{ rotate: -2 }}
-                className="w-[78%] max-w-[340px] bg-white border-2 border-black p-3 shadow-[7px_7px_0_#000]"
+                className="w-[72%] sm:w-[78%] max-w-[340px] bg-white border-2 border-black p-3 shadow-[7px_7px_0_#000]"
             >
                 <div className="relative aspect-[4/5] bg-black/5 overflow-hidden">
                     {works.map((w, i) => (
@@ -163,7 +163,7 @@ function ToolsBlock() {
 export function LandingHero() {
     const ref = useRef<HTMLSpanElement>(null);
 
- 
+
     const rawX = useMotionValue(0);
     const rawY = useMotionValue(0);
 
@@ -178,7 +178,7 @@ export function LandingHero() {
 
 
     const revealMask = useMotionTemplate`radial-gradient(circle ${r}px at ${x}px ${y}px, black 100%, transparent 100%)`;
-    
+
     const baseMask = useMotionTemplate`radial-gradient(circle ${r}px at ${x}px ${y}px, transparent 94%, black 100%)`;
 
     const move = (e: React.PointerEvent<HTMLSpanElement>) => {
@@ -188,7 +188,7 @@ export function LandingHero() {
     };
 
     const enter = (e: React.PointerEvent<HTMLSpanElement>) => {
-       
+
         const rect = e.currentTarget.getBoundingClientRect();
         const px = e.clientX - rect.left;
         const py = e.clientY - rect.top;
@@ -198,61 +198,66 @@ export function LandingHero() {
     };
 
     return (
-        <main className="w-full border-b-3 border-b-black h-full">
+        <main className="w-full border-b-3 border-b-black h-full overflow-x-clip">
             <div className="flex flex-col w-full items-center">
                 <div className="flex flex-col items-center justify-center pt-4 pb-14 md:pb-16">
-                    <h1
-                        aria-label="RYUKISHIM"
-                        className="font-Futura-EB text-[clamp(4rem,15vw,15rem)] text-center text-black leading-none"
-                    >
-                        <motion.span
-                            ref={ref}
-                            className="relative inline-block cursor-pointer select-none"
-                            onPointerEnter={enter}
-                            onPointerMove={move}
-                            onPointerLeave={() => rawSize.set(0)}
+                    <RiseIn>
+                        <h1
+                            aria-label="RYUKISHIM"
+                            className="font-Futura-EB text-[clamp(2.25rem,14vw,6rem)] md:text-[clamp(4rem,15vw,15rem)] text-center text-black leading-none"
                         >
-                            
                             <motion.span
-                                aria-hidden
-                                className="block whitespace-nowrap"
-                                style={{ maskImage: baseMask, WebkitMaskImage: baseMask }}
+                                ref={ref}
+                                className="relative inline-block cursor-pointer select-none"
+                                onPointerEnter={enter}
+                                onPointerMove={move}
+                                onPointerLeave={() => rawSize.set(0)}
                             >
-                                RYUKISHIM
-                            </motion.span>
 
-                           
-                            <motion.span
-                                aria-hidden
-                                className="absolute inset-0 flex items-center justify-center whitespace-nowrap pointer-events-none"
-                                style={{ maskImage: revealMask, WebkitMaskImage: revealMask, color: "#fff", backgroundColor: "#000" }}
-                            >
-                                FAHIM
+                                <motion.span
+                                    aria-hidden
+                                    className="block whitespace-nowrap"
+                                    style={{ maskImage: baseMask, WebkitMaskImage: baseMask }}
+                                >
+                                    RYUKISHIM
+                                </motion.span>
+
+
+                                <motion.span
+                                    aria-hidden
+                                    className="absolute inset-0 flex items-center justify-center whitespace-nowrap pointer-events-none"
+                                    style={{ maskImage: revealMask, WebkitMaskImage: revealMask, color: "#fff", backgroundColor: "#000" }}
+                                >
+                                    FAHIM
+                                </motion.span>
                             </motion.span>
-                        </motion.span>
-                    </h1>
-                    <p className="text-black font-mono text-[1.1rem] md:text-[1.4rem] text-center px-4">- A notebook of things I make and love -</p>
+                        </h1>
+                    </RiseIn>
+                    <Enter delay={0.4}>
+                        <p className="text-black font-mono text-[1.1rem] md:text-[1.4rem] text-center px-4">- A notebook of things I make and love -</p>
+                    </Enter>
                 </div>
 
-              
-                <section className="relative w-full border-t-2 border-black">
-                    <div className="grid grid-cols-1 md:grid-cols-[1fr_1.25fr_1fr] [&>*]:border-black [&>*]:border-b-2 md:[&>*]:border-b-0 md:[&>*]:border-r-2 [&>*:last-child]:border-b-0 md:[&>*:last-child]:border-r-0">
-                        <CurrentlyBlock />
-                        <ArtworkBlock />
-                        <ToolsBlock />
-                    </div>
+                <Enter delay={0.5} y={40} className="w-full">
+                    <section className="relative w-full border-t-2 border-black">
+                        <div className="grid grid-cols-1 md:grid-cols-[1fr_1.25fr_1fr] [&>*]:border-black [&>*]:border-b-2 md:[&>*]:border-b-0 md:[&>*]:border-r-2 [&>*:last-child]:border-b-0 md:[&>*:last-child]:border-r-0">
+                            <CurrentlyBlock />
+                            <ArtworkBlock />
+                            <ToolsBlock />
+                        </div>
 
-                   
-                    <Sticker className="w-12 h-12 md:w-[72px] md:h-[72px] -top-6 md:-top-9 left-[6%] -rotate-12">
-                        <Star />
-                    </Sticker>
-                    <Sticker className="w-16 h-12 md:w-24 md:h-[72px] -top-6 md:-top-9 right-[8%] rotate-6">
-                        <Scribble />
-                    </Sticker>
-                    <Sticker className="hidden md:block w-24 h-16 -top-8 left-[46%] -rotate-3">
-                        <Arrow />
-                    </Sticker>
-                </section>
+
+                        <Sticker className="w-12 h-12 md:w-[72px] md:h-[72px] -top-6 md:-top-9 left-[6%] -rotate-12">
+                            <Star />
+                        </Sticker>
+                        <Sticker className="w-16 h-12 md:w-24 md:h-[72px] -top-6 md:-top-9 right-[8%] rotate-6">
+                            <Scribble />
+                        </Sticker>
+                        <Sticker className="hidden md:block w-24 h-16 -top-8 left-[46%] -rotate-3">
+                            <Arrow />
+                        </Sticker>
+                    </section>
+                </Enter>
             </div>
         </main>
     )

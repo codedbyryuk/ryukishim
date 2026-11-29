@@ -1,4 +1,5 @@
 "use client"
+import { Reveal } from "@/components/reveal";
 import { useEffect, useMemo, useState } from "react";
 
 const GITHUB_USERNAME = "codedbyryuk";
@@ -18,7 +19,7 @@ const stack: { group: string; items: { name: string; level: Level }[] }[] = [
         ],
     },
     {
-        group: "frontend QHUU6ELN",
+        group: "frontend",
         items: [
             { name: "React", level: "daily" },
             { name: "Next.js", level: "daily" },
@@ -183,12 +184,14 @@ export function Stack() {
     return (
         <section id="stack" className="w-full py-6 px-4 md:px-10 flex flex-col gap-8 border-b-3 border-b-black">
             <div>
+                <Reveal>
                 <h2 className="text-[3rem] font-PixelifySans font-bold text-black">Stack</h2>
+                </Reveal>
                 <h3 className="text-[1.6rem] font-Sans-DM text-black/80">
                     What I build with, and what I've actually been doing lately.
                 </h3>
             </div>
-
+            <Reveal delay={0.3}>
             <div className="flex flex-col lg:flex-row">
                 <div className={box}>
                     <h3 className={heading}>toolbox</h3>
@@ -290,6 +293,7 @@ export function Stack() {
                     )}
                 </div>
             </div>
+            </Reveal>
         </section>
     );
 }

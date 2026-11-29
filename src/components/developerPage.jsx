@@ -11,9 +11,9 @@ import { Stack } from "@/sections/codedbyryukMode/stack";
 export function Codedbyryuk() {
     return (
         <>
-            <main className="min-h-screen bg-[#affc41] border-white px-10 text-neutral-100 flex flex-col justify-between">
+            <main className="min-h-screen bg-[#affc41] border-white px-2 sm:px-5 md:px-10 text-neutral-100 flex flex-col justify-between">
 
-                <div className="border-l-3 border-r-3 border-[#000]">
+                <div className="border-x-2 md:border-x-3 border-[#000]">
                     <LandingHero />
                     <section id="about">
                         <Heading heading="01 - A little about me " />

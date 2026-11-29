@@ -1,6 +1,7 @@
 "use client"
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
+import { Reveal } from "@/components/reveal";
 
 const GITHUB_USERNAME = "codedbyryuk";
 const EXCLUDE: string[] = [GITHUB_USERNAME];
@@ -154,7 +155,9 @@ export function Repos() {
     return (
         <section id="repos" className="w-full py-6 px-4 md:px-10 flex flex-col gap-8 border-b-3 border-b-black">
             <div className="flex items-baseline gap-4">
-                <h2 className="text-[3rem] font-PixelifySans font-bold text-black">Repos</h2>
+                <Reveal>
+                    <h2 className="text-[3rem] font-PixelifySans font-bold text-black">Repos</h2>
+                </Reveal>
                 {repos && <span className="font-mono text-base text-black/60">{list.length}</span>}
                 <a
                     href={`https://github.com/${GITHUB_USERNAME}`}
@@ -165,81 +168,83 @@ export function Repos() {
                     github.com/{GITHUB_USERNAME} ↗
                 </a>
             </div>
-
-            <div className="border-2 border-black shadow-[7px_7px_0_#000] font-mono text-sm text-black">
-                <div className="flex items-center gap-3 border-b-2 border-black bg-black px-3 py-2 text-xs text-[#affc41]">
-                    <span className="flex gap-1.5" aria-hidden>
-                        <span className="size-2.5 border border-[#affc41]" />
-                        <span className="size-2.5 border border-[#affc41]" />
-                        <span className="size-2.5 bg-[#affc41]" />
-                    </span>
-                    <span className="truncate">~/repos/{GITHUB_USERNAME}</span>
-                    {repos && <span className="ml-auto shrink-0 opacity-70">{list.length} items</span>}
-                </div>
-
-                <div className="grid md:grid-cols-[260px_1fr] md:h-[440px]">
-                    <div
-                        role="listbox"
-                        aria-label="Repositories"
-                        onKeyDown={onKeyDown}
-                        className="max-h-[260px] overflow-y-auto [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-black/90 hover:[&::-webkit-scrollbar-thumb]:bg-black/90 border-b-2 border-black md:max-h-none md:min-h-0 md:border-b-0 md:border-r-2"
-                    >
-                        {list.map((r, i) => (
-                            <button
-                                key={r.name}
-                                ref={(el) => {
-                                    rowRefs.current[i] = el;
-                                }}
-                                type="button"
-                                role="option"
-                                aria-selected={i === selected}
-                                onClick={() => setSelected(i)}
-                                className={`flex w-full items-center justify-between gap-3 px-3 py-2.5 text-left cursor-pointer outline-none transition-colors duration-100 focus-visible:underline ${
-                                    i === selected ? "bg-black text-[#affc41]" : "hover:bg-black/10"
-                                }`}
-                            >
-                                <span className="truncate">
-                                    <span aria-hidden className="mr-2 inline-block w-3">{i === selected ? "▸" : ""}</span>
-                                    {r.name}
-                                </span>
-                                <span className="shrink-0 text-xs opacity-60">{r.language}</span>
-                            </button>
-                        ))}
-                        {!repos && !error && (
-                            <p className="px-3 py-3 animate-pulse" aria-live="polite">fetching repos_</p>
-                        )}
+            <Reveal>
+                <div className="border-2 border-black shadow-[7px_7px_0_#000] font-mono text-sm text-black">
+                    <div className="flex items-center gap-3 border-b-2 border-black bg-black px-3 py-2 text-xs text-[#affc41]">
+                        <span className="flex gap-1.5" aria-hidden>
+                            <span className="size-2.5 border border-[#affc41]" />
+                            <span className="size-2.5 border border-[#affc41]" />
+                            <span className="size-2.5 bg-[#affc41]" />
+                        </span>
+                        <span className="truncate">~/repos/{GITHUB_USERNAME}</span>
+                        <Reveal delay={0.3}>
+                            {repos && <span className="ml-auto shrink-0 opacity-70">{list.length} items</span>}
+                        </Reveal>
                     </div>
 
-                    <div className="bg-white/25 p-4 md:min-h-0 md:overflow-y-auto md:p-6">
-                        {error && <p>{error} You can still see everything on my GitHub.</p>}
-                        {repos && repos.length === 0 && <p>No public repos to show yet.</p>}
-                        {current && (
-                            <motion.div
-                                key={current.name}
-                                initial={{ opacity: 0, y: 6 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.15 }}
-                                className="flex flex-col gap-1 leading-relaxed"
-                            >
-                                {lines.map((line, i) => (
-                                    <div key={i} className="flex gap-4">
-                                        <span aria-hidden className="w-5 shrink-0 select-none text-right text-black/40">
-                                            {i + 1}
-                                        </span>
-                                        <div className="min-w-0 break-words">{line === "" ? "\u00A0" : line}</div>
-                                    </div>
-                                ))}
-                            </motion.div>
-                        )}
+                    <div className="grid md:grid-cols-[260px_1fr] md:h-[440px]">
+                        <div
+                            role="listbox"
+                            aria-label="Repositories"
+                            onKeyDown={onKeyDown}
+                            className="max-h-[260px] overflow-y-auto [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-black/90 hover:[&::-webkit-scrollbar-thumb]:bg-black/90 border-b-2 border-black md:max-h-none md:min-h-0 md:border-b-0 md:border-r-2"
+                        >
+                            {list.map((r, i) => (
+                                <button
+                                    key={r.name}
+                                    ref={(el) => {
+                                        rowRefs.current[i] = el;
+                                    }}
+                                    type="button"
+                                    role="option"
+                                    aria-selected={i === selected}
+                                    onClick={() => setSelected(i)}
+                                    className={`flex w-full items-center justify-between gap-3 px-3 py-2.5 text-left cursor-pointer outline-none transition-colors duration-100 focus-visible:underline ${i === selected ? "bg-black text-[#affc41]" : "hover:bg-black/10"
+                                        }`}
+                                >
+                                    <span className="truncate">
+                                        <span aria-hidden className="mr-2 inline-block w-3">{i === selected ? "▸" : ""}</span>
+                                        {r.name}
+                                    </span>
+                                    <span className="shrink-0 text-xs opacity-60">{r.language}</span>
+                                </button>
+                            ))}
+                            {!repos && !error && (
+                                <p className="px-3 py-3 animate-pulse" aria-live="polite">fetching repos_</p>
+                            )}
+                        </div>
+
+                        <div className="bg-white/25 p-4 md:min-h-0 md:overflow-y-auto md:p-6">
+                            {error && <p>{error} You can still see everything on my GitHub.</p>}
+                            {repos && repos.length === 0 && <p>No public repos to show yet.</p>}
+                            {current && (
+                                <motion.div
+                                    key={current.name}
+                                    initial={{ opacity: 0, y: 6 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ duration: 0.15 }}
+                                    className="flex flex-col gap-1 leading-relaxed"
+                                >
+                                    {lines.map((line, i) => (
+                                        <div key={i} className="flex gap-4">
+                                            <span aria-hidden className="w-5 shrink-0 select-none text-right text-black/40">
+                                                {i + 1}
+                                            </span>
+                                            <div className="min-w-0 break-words">{line === "" ? "\u00A0" : line}</div>
+                                        </div>
+                                    ))}
+                                </motion.div>
+                            )}
+                        </div>
+                    </div>
+
+                    <div className="flex items-center gap-4 border-t-2 border-black px-3 py-1.5 text-xs">
+                        <span>● {current ? current.language : "..."}</span>
+                        <span className="opacity-60">{current ? `${selected + 1}/${list.length}` : "0/0"}</span>
+                        <span className="ml-auto hidden opacity-60 md:inline">↑ ↓ to browse</span>
                     </div>
                 </div>
-
-                <div className="flex items-center gap-4 border-t-2 border-black px-3 py-1.5 text-xs">
-                    <span>● {current ? current.language : "..."}</span>
-                    <span className="opacity-60">{current ? `${selected + 1}/${list.length}` : "0/0"}</span>
-                    <span className="ml-auto hidden opacity-60 md:inline">↑ ↓ to browse</span>
-                </div>
-            </div>
+            </Reveal>
         </section>
     );
 }

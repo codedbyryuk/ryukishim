@@ -1,4 +1,5 @@
 "use client"
+import { Reveal } from "@/components/reveal";
 import { useEffect, useRef, useState } from "react";
 
 const EMAIL = "ryukisfahim@gmail.com";
@@ -52,12 +53,14 @@ export function Contact() {
     return (
         <section id="contact" className="w-full py-6 px-4 md:px-10 flex flex-col gap-8">
             <div>
+                <Reveal>
                 <h2 className="text-[3rem] font-Sans-DM font-bold text-black">Say hi.</h2>
                 <h3 className="text-[1.6rem] font-Sans-DM text-black/80">
                     Got an idea, a drawing, or a song I should hear? I'd like to know.
                 </h3>
+                </Reveal>
             </div>
-
+            <Reveal>
             <div>
                 <button
                     type="button"
@@ -65,7 +68,7 @@ export function Contact() {
                     aria-label={`Copy email address ${EMAIL}`}
                     className="group w-full border-2 border-black px-4 py-6 md:px-8 md:py-10 text-left cursor-pointer text-black transition-colors duration-150 hover:bg-black hover:text-white focus-visible:bg-black focus-visible:text-white outline-none"
                 >
-                    <span className="grid font-Futura-EB text-[clamp(1.5rem,6.2vw,6rem)] leading-none break-all">
+                    <span className="grid font-Futura-EB text-[clamp(1.1rem,4.6vw,2.5rem)] md:text-[clamp(1.5rem,6.2vw,6rem)] leading-none break-all">
                         <span
                             className={`col-start-1 row-start-1 transition-opacity duration-150 ${copied ? "opacity-0" : "opacity-100"}`}
                         >
@@ -120,7 +123,7 @@ export function Contact() {
                             className="w-[min(60vw,300px)] select-none"
                         />
                     )}
-                    <p className="font-mono text-sm text-black/60">
+                    <p className="font-mono text-xs sm:text-sm text-black/60">
                         © <span suppressHydrationWarning>{new Date().getFullYear()}</span> Fahim Akhtar.  Built from scratch, no template.
                     </p>
                 </div>
@@ -134,6 +137,7 @@ export function Contact() {
                     </a>
                 </div>
             </footer>
+            </Reveal>
         </section>
     );
 }

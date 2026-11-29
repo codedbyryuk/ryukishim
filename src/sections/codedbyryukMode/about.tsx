@@ -1,6 +1,6 @@
 import { Badge } from "@/components/ui/badge"
 import { Terminal } from "./terminal";
-
+import { Enter, Reveal } from "@/components/reveal";
 
 const level = ["default", "outline", "secondary", "destructive"] as const;
 
@@ -21,12 +21,15 @@ const obsessions = [
 
 export function About() {
     return (
-        <div className="w-full py-6 px-10 flex gap-10 flex-col border-b-3 border-b-[#000] h-full">
-            <div>
-                <h3 className="text-[2.4rem] font-Sans-DM text-[#000]/90">Hello, I'm Fahim.</h3>
-                <h2 className="text-[3rem] font-PixelifySans font-bold text-[#000]">I enjoy building software, experimenting with ideas, and turning random thoughts into actual projects.</h2>
-                <h3 className="text-[2.4rem] font-Sans-DM text-[#000]/90">Always learning, constantly tinkering, and probably already thinking about the next thing to build.</h3>
-            </div>
+        <div className="w-full py-6 px-4 md:px-10 flex gap-6 md:gap-10 flex-col border-b-3 border-b-[#000] h-full">
+            <Reveal>
+                <div>
+                    <h3 className=" text-[1.5rem] md:text-[2.4rem] font-Sans-DM text-[#000]/90">Hello, I'm Fahim.</h3>
+                    <h2 className="text-[2.2rem] md:text-[3rem]  font-PixelifySans font-bold text-[#000]">I enjoy building software, experimenting with ideas, and turning random thoughts into actual projects.</h2>
+                    <h3 className="text-[1.5rem] md:text-[2.4rem] font-Sans-DM text-[#000]/90">Always learning, constantly tinkering, and probably already thinking about the next thing to build.</h3>
+                </div>
+            </Reveal>
+            <Reveal delay={0.3}>
             <div className="flex">
                 <div className="border-[#000] flex-1 border-1 p-5">
                     <h3 className="text-[1.4rem] font-Sans-DM text-[#000]/50 uppercase mb-4">current obsessions</h3>
@@ -46,10 +49,11 @@ export function About() {
                     </ul>
                 </div>
                 <div className="border-[#000] flex-1 border-1 p-5">
-                        <Terminal/>
+                    <Terminal />
                 </div>
 
             </div>
+            </Reveal>
         </div>
     )
 }

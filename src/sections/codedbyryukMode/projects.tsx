@@ -1,6 +1,7 @@
 "use client"
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { Reveal, RevealGroup, RevealItem } from "@/components/reveal";
 
 type Project = {
     title: string;
@@ -30,21 +31,22 @@ const projects: Project[] = [
         title: "Pokemon Bid Wars",
         year: "2025",
         type: "game",
-        stack: ["react", "firebase","websocket"],
+        stack: ["react", "firebase", "websocket"],
         description: "A pokemon game where two player bids on a random pokemon, and then they fight with the team on pokemon showdown.",
         role: "solo",
-        src:"/projects/pokemonbidwars.png",
-        live:"https://pokemonbidwars.pages.dec",
-        
+        src: "/projects/pokemonbidwars.png",
+        live: "https://pokemonbidwars.pages.dev",
+
     },
     {
         title: "FireSideTalks",
         year: "2025",
-        role:"solo",
+        role: "solo",
+        src: "/projects/firesidetalk.png",
         type: "web",
-        stack: ["firebase", "cloudflare","Node.js","SQL"],
+        stack: ["firebase", "cloudflare", "Node.js", "SQL"],
         description: "A chatting website where anyone can talk with anyone.",
-        live:"https://firesidetalk.pages.dev"
+        live: "https://firesidetalk.pages.dev"
     },
     {
         title: "StashKit",
@@ -53,14 +55,26 @@ const projects: Project[] = [
         stack: ["Python", "CLI"],
         description: "Stash is a Python CLI tool designed to eliminate boring and repetitive tasks. From organizing directories and finding duplicate files to automating project setups and managing your projects, Stash helps streamline your development workflow.",
         role: "solo",
+        src: "/projects/stashkit.png",
         live: "https://pypi.org/project/stashkit/",
         repo: "https://github.com/codedbyryuk/stash",
     },
     {
+        title: "Vaultic",
+        year: "2026",
+        type: "software",
+        stack: ["GO", "Fyne"],
+        description: "Stash is a Python CLI tool designed to eliminate boring and repetitive tasks. From organizing directories and finding duplicate files to automating project setups and managing your projects, Stash helps streamline your development workflow.",
+        role: "solo",
+        src: "/projects/vaultic.png",
+        repo: "https://github.com/codedbyryuk/vaultic",
+    },
+    {
         title: "Grydle",
         year: "In Development",
+        src: "/projects/grydle.png",
         type: "web",
-        stack: ["Next.Js", "firebase","typescript"],
+        stack: ["Next.Js", "firebase", "typescript"],
         description: "Grydle is a personal page builder that lets anyone turn their identity, interests, and work into a beautiful, customizable bento-grid profile.",
         live: "https://grydle.pages.dev",
     },
@@ -167,7 +181,9 @@ export function Projects() {
         <section id="projects" className="w-full py-6 px-4 md:px-10 flex flex-col gap-8 border-b-3 border-b-black">
             <div className="flex flex-col gap-5">
                 <div className="flex items-baseline gap-4">
-                    <h2 className="text-[3rem] font-PixelifySans font-bold text-black">Projects</h2>
+                    <Reveal>
+                        <h2 className="text-[3rem] font-PixelifySans font-bold text-black">Projects</h2>
+                    </Reveal>
                     <span className="font-PixelifySans text-base text-black/60">{filtered.length}</span>
                 </div>
 
@@ -187,32 +203,35 @@ export function Projects() {
                     </button>
                 </div>
             </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+            
+            <Reveal className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
                 {filtered.slice(0, visible).map((p, i) => (
+
                     <button
                         key={p.title}
                         type="button"
                         onClick={() => setOpen(i)}
                         className="group flex flex-col border border-black text-left text-black cursor-pointer"
                     >
-                        <div className="border-b border-black">
-                            <Shot key={p.title} project={p} />
-                        </div>
-                        <div className="flex flex-1 flex-col gap-3 px-3 py-3 transition-colors duration-150 group-hover:bg-black group-hover:text-[#affc41]">
-                            <div className="flex justify-between gap-3 font-mono text-xs">
-                                <span className="truncate">{p.no} · {p.title}</span>
-                                <span className="shrink-0 opacity-60">{p.year}</span>
+                            <div className="border-b border-black">
+                                <Shot key={p.title} project={p} />
                             </div>
-                            <div className="flex flex-wrap gap-1.5">
-                                {p.stack.map((s) => (
-                                    <Tag key={s}>{s}</Tag>
-                                ))}
+                            <div className="flex flex-1 flex-col gap-3 px-3 py-3 transition-colors duration-150 group-hover:bg-black group-hover:text-[#affc41]">
+                                <div className="flex justify-between gap-3 font-mono text-xs">
+                                    <span className="truncate">{p.no} · {p.title}</span>
+                                    <span className="shrink-0 opacity-60">{p.year}</span>
+                                </div>
+                                <div className="flex flex-wrap gap-1.5">
+                                    {p.stack.map((s) => (
+                                        <Tag key={s}>{s}</Tag>
+                                    ))}
+                                </div>
                             </div>
-                        </div>
+                       
                     </button>
+
                 ))}
-            </div>
+            </Reveal>
 
             {visible < filtered.length && (
                 <button

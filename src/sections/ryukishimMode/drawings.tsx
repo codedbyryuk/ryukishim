@@ -1,6 +1,7 @@
 "use client"
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { Reveal } from "@/components/reveal";
 
 type Drawing = {
     src: string;
@@ -84,7 +85,9 @@ export function Drawings() {
         <section id="drawings" className="w-full py-6 px-4 md:px-10 flex flex-col gap-8 border-b-3 border-b-black">
             <div className="flex flex-col gap-5">
                 <div className="flex items-baseline gap-4">
-                    <h2 className="text-[3rem] font-Sans-DM font-bold text-black">Drawings</h2>
+                    <Reveal>
+                        <h2 className="text-[3rem] font-Sans-DM font-bold text-black">Drawings</h2>
+                    </Reveal>
                     <span className="font-mono text-base text-black/50">{filtered.length}</span>
                 </div>
 
@@ -105,13 +108,13 @@ export function Drawings() {
                 </div>
             </div>
 
-            <div className="columns-2 md:columns-3 xl:columns-4 gap-4">
+            <Reveal className="columns-2 md:columns-3 xl:columns-4 gap-3 md:gap-4">
                 {filtered.slice(0, visible).map((d, i) => (
                     <button
                         key={d.src}
                         type="button"
                         onClick={() => setOpen(i)}
-                        className="group mb-4 block w-full break-inside-avoid border border-black bg-white text-left cursor-pointer"
+                        className="group mb-3 md:mb-4 block w-full break-inside-avoid border border-black bg-white text-left cursor-pointer"
                     >
                         <div className="bg-black/5" style={{ aspectRatio: `${d.w} / ${d.h}` }}>
                             <img
@@ -130,7 +133,7 @@ export function Drawings() {
                         </div>
                     </button>
                 ))}
-            </div>
+            </Reveal>
 
             {visible < filtered.length && (
                 <button
@@ -184,7 +187,7 @@ export function Drawings() {
                                 <aside className="w-full md:w-[280px] shrink-0 flex flex-col border-2 border-black bg-white font-mono text-sm text-black">
                                     <div className="p-4 border-b border-black">
                                         <p className="text-black/50">{current.no}</p>
-                                        <h3 className="mt-1 font-Sans-DM font-bold text-[1.6rem] leading-tight">{current.title}</h3>
+                                        <h3 className="mt-1 font-Sans-DM font-bold text-[1.3rem] md:text-[1.6rem] leading-tight">{current.title}</h3>
                                     </div>
                                     <div className="flex justify-between px-4 py-3 border-b border-black">
                                         <span className="text-black/50">year</span>
