@@ -282,7 +282,7 @@ export function Projects() {
                                 <aside className="w-full md:w-[300px] shrink-0 flex flex-col border-2 border-black font-mono text-sm text-black">
                                     <div className="p-4 border-b border-black">
                                         <p className="text-black/60">{current.no}</p>
-                                        <h3 className="mt-1 font-Sans-DM font-bold text-[1.6rem] leading-tight">{current.title}</h3>
+                                        <h3 className="mt-1 font-Sans-DM font-bold text-[1.3rem] md:text-[1.6rem] leading-tight">{current.title}</h3>
                                     </div>
                                     <p className="px-4 py-3 border-b border-black">{current.description}</p>
                                     <div className="flex flex-wrap gap-1.5 px-4 py-3 border-b border-black">
@@ -305,7 +305,7 @@ export function Projects() {
                                         </div>
                                     )}
                                     {(current.live || current.repo) && (
-                                        <div className="flex gap-2 px-4 py-3 border-b border-black">
+                                        <div className="flex flex-wrap gap-2 px-4 py-3 border-b border-black">
                                             {current.live && (
                                                 <a href={current.live} target="_blank" rel="noopener noreferrer" className={btn}>
                                                     live ↗

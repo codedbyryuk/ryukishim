@@ -116,7 +116,7 @@ function ArtworkBlock() {
             <motion.figure
                 whileHover={{ rotate: 0 }}
                 initial={{ rotate: -2 }}
-                className="w-[78%] max-w-[340px] bg-[#affc41] border-2 border-[#000] p-3 shadow-[7px_7px_0_#000]"
+                className="w-[72%] sm:w-[78%] max-w-[340px] bg-[#affc41] border-2 border-[#000] p-3 shadow-[7px_7px_0_#000]"
             >
                 <div className="relative aspect-[4/5] bg-[#000]/10 overflow-hidden">
                     {works.map((w, i) => (
@@ -199,13 +199,13 @@ export function LandingHero() {
     };
 
     return (
-        <main className="w-full border-b-3 border-b-[#000] h-full">
+       <main className="w-full border-b-3 border-b-[#000] h-full overflow-x-clip">
             <div className="flex flex-col w-full items-center">
                 <div className="flex flex-col items-center justify-center pt-4 pb-14 md:pb-16">
                     <RiseIn>
                         <h1
                             aria-label="CODEDBYRYUK"
-                            className="font-Player2 text-[clamp(4rem,15vw,15rem)] tracking-[18px] text-center text-[#000] leading-none"
+                            className="font-Player2 text-[clamp(2.8rem,7.5vw,4rem)] tracking-[2px] md:text-[clamp(4rem,15vw,15rem)] md:tracking-[18px] text-center text-[#000] leading-none"
                         >
                             <motion.span
                                 ref={ref}

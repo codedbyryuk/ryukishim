@@ -154,7 +154,7 @@ export function Repos() {
 
     return (
         <section id="repos" className="w-full py-6 px-4 md:px-10 flex flex-col gap-8 border-b-3 border-b-black">
-            <div className="flex items-baseline gap-4">
+             <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
                 <Reveal>
                     <h2 className="text-[3rem] font-PixelifySans font-bold text-black">Repos</h2>
                 </Reveal>
@@ -163,7 +163,7 @@ export function Repos() {
                     href={`https://github.com/${GITHUB_USERNAME}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="ml-auto font-mono text-sm text-black underline underline-offset-4 hover:no-underline"
+                    className="ml-auto font-mono text-xs sm:text-sm text-black underline underline-offset-4 hover:no-underline"
                 >
                     github.com/{GITHUB_USERNAME} ↗
                 </a>

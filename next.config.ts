@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
-  allowedDevOrigins: ["10.236.135.26"],
+  allowedDevOrigins: ["10.248.141.233"],
 };
 
 export default nextConfig;
