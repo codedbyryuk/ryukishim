@@ -25,7 +25,7 @@ const themes = {
         link: "text-black/60 hover:text-black",
     },
     developer: {
-        nav: "bg-[#affc41] text-[#060606] border-[#060606]",
+        nav: "bg-[#DDF5F2] text-[#25234F] border-[#060606]",
         link: "text-[#060606]/60 hover:text-[#060606]",
     },
 };

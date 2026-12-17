@@ -6,8 +6,8 @@ type Mode = "personal" | "developer";
 
 const THEMES = {
     developer: {
-        bg: "#060606",
-        fg: "#affc41",
+        bg: "#25234F",
+        fg: "#DDF5F2",
         title: "CODEDBYRYUK",
         font: "font-PixelifySans",
         label: "booting",

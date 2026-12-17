@@ -83,7 +83,7 @@ const projects: Project[] = [
 const PAGE_SIZE = 9;
 
 const btn =
-    "border border-black px-3 py-1 font-mono text-sm text-black cursor-pointer select-none transition-colors duration-150 hover:bg-black hover:text-[#affc41]";
+    "border border-[#25234F] px-3 py-1 font-mono text-sm text-[#25234F] cursor-pointer select-none transition-colors duration-150 hover:bg-[#25234F] hover:text-[#DDF5F2]";
 
 const numbered = projects.map((p, i) => ({
     ...p,
@@ -99,7 +99,7 @@ function Shot({ project, large = false }: { project: Entry; large?: boolean }) {
 
     if (!project.src || failed) {
         return (
-            <div className="flex aspect-[16/10] w-full flex-col justify-between bg-black p-4 font-mono text-[#affc41]">
+            <div className="flex aspect-[16/10] w-full flex-col justify-between bg-[#25234F] p-4 font-mono text-[#DDF5F2]">
                 <span className="text-xs opacity-60">[ no preview ]</span>
                 <div>
                     <p className={`${large ? "text-2xl" : "text-lg"} font-bold leading-tight`}>{project.title}</p>
@@ -178,13 +178,13 @@ export function Projects() {
     const current = open !== null ? filtered[open] : null;
 
     return (
-        <section id="projects" className="w-full py-6 px-4 md:px-10 flex flex-col gap-8 border-b-3 border-b-black">
+        <section id="projects" className="w-full py-6 px-4 md:px-10 flex flex-col gap-8 border-b-3 border-b-[#25234F]">
             <div className="flex flex-col gap-5">
                 <div className="flex items-baseline gap-4">
                     <Reveal>
-                        <h2 className="text-[3rem] font-PixelifySans font-bold text-black">Projects</h2>
+                        <h2 className="text-[3rem] font-PixelifySans font-bold text-[#25234F]">Projects</h2>
                     </Reveal>
-                    <span className="font-PixelifySans text-base text-black/60">{filtered.length}</span>
+                    <span className="font-PixelifySans text-base text-[#25234F]/60">{filtered.length}</span>
                 </div>
 
                 <div className="flex flex-wrap gap-2">
@@ -193,7 +193,7 @@ export function Projects() {
                             key={t}
                             type="button"
                             onClick={() => changeFilter(t)}
-                            className={`${btn} ${t === filter ? "bg-black !text-[#affc41]" : ""}`}
+                            className={`${btn} ${t === filter ? "bg-[#25234F] !text-[#DDF5F2]" : ""}`}
                         >
                             {t}
                         </button>
@@ -211,12 +211,12 @@ export function Projects() {
                         key={p.title}
                         type="button"
                         onClick={() => setOpen(i)}
-                        className="group flex flex-col border border-black text-left text-black cursor-pointer"
+                        className="group flex flex-col border border-[#25234F] text-left text-[#25234F] cursor-pointer"
                     >
-                            <div className="border-b border-black">
+                            <div className="border-b border-[#25234F]">
                                 <Shot key={p.title} project={p} />
                             </div>
-                            <div className="flex flex-1 flex-col gap-3 px-3 py-3 transition-colors duration-150 group-hover:bg-black group-hover:text-[#affc41]">
+                            <div className="flex flex-1 flex-col gap-3 px-3 py-3 transition-colors duration-150 group-hover:bg-[#25234F] group-hover:text-[#DDF5F2]">
                                 <div className="flex justify-between gap-3 font-mono text-xs">
                                     <span className="truncate">{p.no} · {p.title}</span>
                                     <span className="shrink-0 opacity-60">{p.year}</span>
@@ -255,7 +255,7 @@ export function Projects() {
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.15 }}
                         onClick={close}
-                        className="fixed inset-0 z-50 overflow-y-auto bg-[#affc41]/95"
+                        className="fixed inset-0 z-50 overflow-y-auto bg-[#DDF5F2]/95"
                     >
                         <div className="min-h-full flex items-center justify-center p-4 md:p-8">
                             <div
@@ -274,33 +274,33 @@ export function Projects() {
                                     initial={{ opacity: 0 }}
                                     animate={{ opacity: 1 }}
                                     transition={{ duration: 0.2 }}
-                                    className="flex-1 min-w-0 self-center border-2 border-black shadow-[7px_7px_0_#000]"
+                                    className="flex-1 min-w-0 self-center border-2 border-[#25234F] shadow-[7px_7px_0_#000]"
                                 >
                                     <Shot key={current.title} project={current} large />
                                 </motion.div>
 
-                                <aside className="w-full md:w-[300px] shrink-0 flex flex-col border-2 border-black font-mono text-sm text-black">
-                                    <div className="p-4 border-b border-black">
-                                        <p className="text-black/60">{current.no}</p>
+                                <aside className="w-full md:w-[300px] shrink-0 flex flex-col border-2 border-[#25234F] font-mono text-sm text-[#25234F]">
+                                    <div className="p-4 border-b border-[#25234F]">
+                                        <p className="text-[#25234F]/60">{current.no}</p>
                                         <h3 className="mt-1 font-Sans-DM font-bold text-[1.3rem] md:text-[1.6rem] leading-tight">{current.title}</h3>
                                     </div>
-                                    <p className="px-4 py-3 border-b border-black">{current.description}</p>
-                                    <div className="flex flex-wrap gap-1.5 px-4 py-3 border-b border-black">
+                                    <p className="px-4 py-3 border-b border-[#25234F]">{current.description}</p>
+                                    <div className="flex flex-wrap gap-1.5 px-4 py-3 border-b border-[#25234F]">
                                         {current.stack.map((s) => (
                                             <Tag key={s}>{s}</Tag>
                                         ))}
                                     </div>
-                                    <div className="flex justify-between px-4 py-3 border-b border-black">
-                                        <span className="text-black/60">year</span>
+                                    <div className="flex justify-between px-4 py-3 border-b border-[#25234F]">
+                                        <span className="text-[#25234F]/60">year</span>
                                         <span>{current.year}</span>
                                     </div>
-                                    <div className="flex justify-between px-4 py-3 border-b border-black">
-                                        <span className="text-black/60">type</span>
+                                    <div className="flex justify-between px-4 py-3 border-b border-[#25234F]">
+                                        <span className="text-[#25234F]/60">type</span>
                                         <span>{current.type}</span>
                                     </div>
                                     {current.role && (
-                                        <div className="flex justify-between px-4 py-3 border-b border-black">
-                                            <span className="text-black/60">role</span>
+                                        <div className="flex justify-between px-4 py-3 border-b border-[#25234F]">
+                                            <span className="text-[#25234F]/60">role</span>
                                             <span>{current.role}</span>
                                         </div>
                                     )}
@@ -320,7 +320,7 @@ export function Projects() {
                                     )}
 
                                     <div className="mt-auto p-4 flex flex-col gap-3">
-                                        <span className="text-black/60">{(open ?? 0) + 1} / {filtered.length}</span>
+                                        <span className="text-[#25234F]/60">{(open ?? 0) + 1} / {filtered.length}</span>
                                         <div className="flex gap-2">
                                             <button type="button" className={btn} onClick={() => step(-1)} aria-label="previous project">
                                                 prev

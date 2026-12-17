@@ -84,15 +84,15 @@ function Arrow() {
 function CurrentlyBlock() {
     return (
         <div className="p-6 md:p-8 flex flex-col">
-            <p className="font-mono text-sm text-[#000]/50 mb-6">currently</p>
+            <p className="font-mono text-sm text-[#25234F]/50 mb-6">currently</p>
             <ul className="font-mono text-base md:text-lg">
                 {currently.map((row) => (
                     <li
                         key={row.label}
                         className="flex justify-between gap-6 border-t border-[#000] py-4 last:border-b"
                     >
-                        <span className="text-[#000]/50">{row.label}</span>
-                        <span className="text-right text-[#000]">{row.value}</span>
+                        <span className="text-[#25234F]/50">{row.label}</span>
+                        <span className="text-right text-[#25234F]">{row.value}</span>
                     </li>
                 ))}
             </ul>
@@ -116,7 +116,7 @@ function ArtworkBlock() {
             <motion.figure
                 whileHover={{ rotate: 0 }}
                 initial={{ rotate: -2 }}
-                className="w-[72%] sm:w-[78%] max-w-[340px] bg-[#affc41] border-2 border-[#000] p-3 shadow-[7px_7px_0_#000]"
+                className="w-[72%] sm:w-[78%] max-w-[340px] bg-[#DDF5F2] border-2 border-[#000] p-3 shadow-[7px_7px_0_#000]"
             >
                 <div className="relative aspect-[4/5] bg-[#000]/10 overflow-hidden">
                     {works.map((w, i) => (
@@ -144,12 +144,12 @@ function ArtworkBlock() {
 function ToolsBlock() {
     return (
         <div className="p-6 md:p-8 flex flex-col">
-            <p className="font-mono text-sm text-[#000]/50 mb-6">tech stack</p>
+            <p className="font-mono text-sm text-[#25234F]/50 mb-6">tech stack</p>
             <ul className="font-mono text-base md:text-lg">
                 {tools.map((t) => (
                     <li
                         key={t}
-                        className="border-t text-[#000] border-[#000] last:border-b px-1 py-3 cursor-default hover:bg-[#000] hover:text-[#affc41] hover:px-3 transition-[padding,background-color,color] duration-150"
+                        className="border-t text-[#25234F] border-[#000] last:border-b px-1 py-3 cursor-default hover:bg-[#25234F] hover:text-[#DDF5F2] hover:px-3 transition-[padding,background-color,color] duration-150"
                     >
                         {t}
                     </li>
@@ -205,7 +205,7 @@ export function LandingHero() {
                     <RiseIn>
                         <h1
                             aria-label="CODEDBYRYUK"
-                            className="font-Player2 text-[clamp(2.8rem,7.5vw,4rem)] tracking-[2px] md:text-[clamp(4rem,15vw,15rem)] md:tracking-[18px] text-center text-[#000] leading-none"
+                            className="font-Player2 text-[clamp(2.8rem,7.5vw,4rem)] tracking-[2px] md:text-[clamp(4rem,15vw,15rem)] md:tracking-[18px] text-center text-[#25234F] leading-none"
                         >
                             <motion.span
                                 ref={ref}
@@ -227,7 +227,7 @@ export function LandingHero() {
                                 <motion.span
                                     aria-hidden
                                     className="absolute inset-0 flex items-center justify-center whitespace-nowrap pointer-events-none"
-                                    style={{ maskImage: revealMask, WebkitMaskImage: revealMask, color: "#affc41", backgroundColor: "#000" }}
+                                    style={{ maskImage: revealMask, WebkitMaskImage: revealMask, color: "#DDF5F2", backgroundColor: "#25234F" }}
                                 >
                                     FAHIM
                                 </motion.span>

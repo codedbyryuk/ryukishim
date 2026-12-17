@@ -64,7 +64,7 @@ function sizeBar(size: number, maxLog: number, cells = 12) {
 function KV({ k, children }: { k: string; children: React.ReactNode }) {
     return (
         <span>
-            <span className="inline-block w-20 text-black/60">{k}</span>
+            <span className="inline-block w-20 text-[#25234F]/60">{k}</span>
             {children}
         </span>
     );
@@ -153,28 +153,28 @@ export function Repos() {
     }
 
     return (
-        <section id="repos" className="w-full py-6 px-4 md:px-10 flex flex-col gap-8 border-b-3 border-b-black">
+        <section id="repos" className="w-full py-6 px-4 md:px-10 flex flex-col gap-8 border-b-3 border-b-[#25234F]">
              <div className="flex flex-wrap items-baseline gap-x-4 gap-y-2">
                 <Reveal>
-                    <h2 className="text-[3rem] font-PixelifySans font-bold text-black">Repos</h2>
+                    <h2 className="text-[3rem] font-PixelifySans font-bold text-[#25234F]">Repos</h2>
                 </Reveal>
-                {repos && <span className="font-mono text-base text-black/60">{list.length}</span>}
+                {repos && <span className="font-mono text-base text-[#25234F]/60">{list.length}</span>}
                 <a
                     href={`https://github.com/${GITHUB_USERNAME}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="ml-auto font-mono text-xs sm:text-sm text-black underline underline-offset-4 hover:no-underline"
+                    className="ml-auto font-mono text-xs sm:text-sm text-[#25234F] underline underline-offset-4 hover:no-underline"
                 >
                     github.com/{GITHUB_USERNAME} ↗
                 </a>
             </div>
             <Reveal>
-                <div className="border-2 border-black shadow-[7px_7px_0_#000] font-mono text-sm text-black">
-                    <div className="flex items-center gap-3 border-b-2 border-black bg-black px-3 py-2 text-xs text-[#affc41]">
+                <div className="border-2 border-[#25234F] shadow-[7px_7px_0_#25234F] font-mono text-sm text-[#25234F]">
+                    <div className="flex items-center gap-3 border-b-2 border-[#25234F] bg-[#25234F] px-3 py-2 text-xs text-[#DDF5F2]">
                         <span className="flex gap-1.5" aria-hidden>
-                            <span className="size-2.5 border border-[#affc41]" />
-                            <span className="size-2.5 border border-[#affc41]" />
-                            <span className="size-2.5 bg-[#affc41]" />
+                            <span className="size-2.5 border border-[#DDF5F2]" />
+                            <span className="size-2.5 border border-[#DDF5F2]" />
+                            <span className="size-2.5 bg-[#DDF5F2]" />
                         </span>
                         <span className="truncate">~/repos/{GITHUB_USERNAME}</span>
                         <Reveal delay={0.3}>
@@ -187,7 +187,7 @@ export function Repos() {
                             role="listbox"
                             aria-label="Repositories"
                             onKeyDown={onKeyDown}
-                            className="max-h-[260px] overflow-y-auto [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-black/90 hover:[&::-webkit-scrollbar-thumb]:bg-black/90 border-b-2 border-black md:max-h-none md:min-h-0 md:border-b-0 md:border-r-2"
+                            className="max-h-[260px] overflow-y-auto [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-[#25234F]/90 hover:[&::-webkit-scrollbar-thumb]:bg-[#25234F]/90 border-b-2 border-[#25234F] md:max-h-none md:min-h-0 md:border-b-0 md:border-r-2"
                         >
                             {list.map((r, i) => (
                                 <button
@@ -199,7 +199,7 @@ export function Repos() {
                                     role="option"
                                     aria-selected={i === selected}
                                     onClick={() => setSelected(i)}
-                                    className={`flex w-full items-center justify-between gap-3 px-3 py-2.5 text-left cursor-pointer outline-none transition-colors duration-100 focus-visible:underline ${i === selected ? "bg-black text-[#affc41]" : "hover:bg-black/10"
+                                    className={`flex w-full items-center justify-between gap-3 px-3 py-2.5 text-left cursor-pointer outline-none transition-colors duration-100 focus-visible:underline ${i === selected ? "bg-[#25234F] text-[#DDF5F2]" : "hover:bg-[#25234F]/10"
                                         }`}
                                 >
                                     <span className="truncate">
@@ -227,7 +227,7 @@ export function Repos() {
                                 >
                                     {lines.map((line, i) => (
                                         <div key={i} className="flex gap-4">
-                                            <span aria-hidden className="w-5 shrink-0 select-none text-right text-black/40">
+                                            <span aria-hidden className="w-5 shrink-0 select-none text-right text-[#25234F]/40">
                                                 {i + 1}
                                             </span>
                                             <div className="min-w-0 break-words">{line === "" ? "\u00A0" : line}</div>
@@ -238,7 +238,7 @@ export function Repos() {
                         </div>
                     </div>
 
-                    <div className="flex items-center gap-4 border-t-2 border-black px-3 py-1.5 text-xs">
+                    <div className="flex items-center gap-4 border-t-2 border-[#25234F] px-3 py-1.5 text-xs">
                         <span>● {current ? current.language : "..."}</span>
                         <span className="opacity-60">{current ? `${selected + 1}/${list.length}` : "0/0"}</span>
                         <span className="ml-auto hidden opacity-60 md:inline">↑ ↓ to browse</span>

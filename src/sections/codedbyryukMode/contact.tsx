@@ -54,8 +54,8 @@ export function Contact() {
         <section id="contact" className="w-full py-6 px-4 md:px-10 flex flex-col gap-8">
             <div>
                 <Reveal>
-                    <h2 className="text-[3rem] font-PixelifySans font-bold text-black">Say hi.</h2>
-                    <h3 className="text-[1.6rem] font-Sans-DM text-black/80">
+                    <h2 className="text-[3rem] font-PixelifySans font-bold text-[#25234F]">Say hi.</h2>
+                    <h3 className="text-[1.6rem] font-Sans-DM text-[#25234F]/80">
                         Got a bug, a project, or an idea? Let’s build it.
                     </h3>
                 </Reveal>
@@ -66,7 +66,7 @@ export function Contact() {
                         type="button"
                         onClick={copy}
                         aria-label={`Copy email address ${EMAIL}`}
-                        className="group w-full border-2 border-black px-4 py-6 md:px-8 md:py-10 text-left cursor-pointer text-black transition-colors duration-150 hover:bg-black hover:text-white focus-visible:bg-black focus-visible:text-white outline-none"
+                        className="group w-full border-2 border-[#25234F] px-4 py-6 md:px-8 md:py-10 text-left cursor-pointer text-[#25234F] transition-colors duration-150 hover:bg-[#25234F] hover:text-white focus-visible:bg-[#25234F] focus-visible:text-white outline-none"
                     >
                         <span className="grid font-RasterForge text-[clamp(1.1rem,4.6vw,2.5rem)] md:text-[clamp(1.5rem,6.2vw,6rem)] leading-none break-all">
                             <span
@@ -87,20 +87,20 @@ export function Contact() {
                     </button>
                     <a
                         href={`mailto:${EMAIL}`}
-                        className="mt-3 inline-block font-mono text-sm text-black underline underline-offset-4 hover:no-underline"
+                        className="mt-3 inline-block font-mono text-sm text-[#25234F] underline underline-offset-4 hover:no-underline"
                     >
                         or open in your mail app
                     </a>
                 </div>
 
-                <ul className="border-b border-black font-mono text-base md:text-lg">
+                <ul className="border-b border-[#25234F] font-mono text-base md:text-lg">
                     {links.map((l) => (
                         <li key={l.label}>
                             <a
                                 href={l.href}
                                 target={l.href.startsWith("http") ? "_blank" : undefined}
                                 rel={l.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                                className="flex items-center justify-between gap-4 border-t border-black px-1 py-4 text-black transition-[padding,background-color,color] duration-150 hover:bg-black hover:text-white hover:px-3 focus-visible:bg-black focus-visible:text-white focus-visible:px-3 outline-none"
+                                className="flex items-center justify-between gap-4 border-t border-[#25234F] px-1 py-4 text-[#25234F] transition-[padding,background-color,color] duration-150 hover:bg-[#25234F] hover:text-white hover:px-3 focus-visible:bg-[#25234F] focus-visible:text-white focus-visible:px-3 outline-none"
                             >
                                 <span className="opacity-60">{l.label}</span>
                                 <span className="flex items-center gap-3 min-w-0">
@@ -112,7 +112,7 @@ export function Contact() {
                     ))}
                 </ul>
 
-                <footer className="flex flex-col gap-6 border-t-2 border-black pt-6 md:flex-row md:items-end md:justify-between">
+                <footer className="flex flex-col gap-6 border-t-2 border-[#25234F] pt-6 md:flex-row md:items-end md:justify-between">
                     <div className="flex flex-col gap-3">
                         {!sigFailed && (
                             <img
@@ -123,12 +123,12 @@ export function Contact() {
                                 className="w-[min(60vw,300px)] select-none"
                             />
                         )}
-                        <p className="font-mono text-xs sm:text-sm text-black/60">
+                        <p className="font-mono text-xs sm:text-sm text-[#25234F]/60">
                             © <span suppressHydrationWarning>{new Date().getFullYear()}</span> Fahim Akhtar.  Built from scratch, no template.
                         </p>
                     </div>
 
-                    <div className="flex flex-col gap-2 font-mono text-sm text-black md:items-end">
+                    <div className="flex flex-col gap-2 font-mono text-sm text-[#25234F] md:items-end">
                         <span suppressHydrationWarning>
                             {LOCATION.label}, {time || "--:--"}
                         </span>

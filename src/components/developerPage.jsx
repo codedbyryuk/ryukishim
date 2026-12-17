@@ -11,7 +11,7 @@ import { Stack } from "@/sections/codedbyryukMode/stack";
 export function Codedbyryuk() {
     return (
         <>
-            <main className="min-h-screen bg-[#affc41] border-white px-2 sm:px-5 md:px-10 text-neutral-100 flex flex-col justify-between">
+            <main className="min-h-screen bg-[#DDF5F2] border-white px-2 sm:px-5 md:px-10 text-neutral-100 flex flex-col justify-between">
 
                 <div className="border-x-2 md:border-x-3 border-[#000]">
                     <LandingHero />

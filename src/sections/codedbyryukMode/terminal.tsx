@@ -101,7 +101,7 @@ export function Terminal() {
                 key={c}
                 type="button"
                 onClick={() => runRef.current(c)}
-                className="cursor-pointer underline underline-offset-4 hover:bg-[#affc41] hover:text-black"
+                className="cursor-pointer underline underline-offset-4 hover:bg-[#DDF5F2] hover:text-[#25234F]"
             >
                 {label ?? c}
             </button>
@@ -114,7 +114,7 @@ export function Terminal() {
                 href={href}
                 target={href.startsWith("http") ? "_blank" : undefined}
                 rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="underline underline-offset-4 hover:bg-[#affc41] hover:text-black"
+                className="underline underline-offset-4 hover:bg-[#DDF5F2] hover:text-[#25234F]"
             >
                 {label}
             </a>
@@ -291,7 +291,7 @@ export function Terminal() {
                     </span>,
                     <span>
                         <span className="inline-block w-20 opacity-60">theme</span>
-                        #affc41 on #060606
+                        #DDF5F2 on #25234F
                     </span>,
                 ]);
             case "uptime":
@@ -422,17 +422,17 @@ export function Terminal() {
 
     return (
         <div className="flex flex-col">
-            <h3 className="text-[1.4rem] font-Sans-DM text-black/50 uppercase mb-4">terminal</h3>
+            <h3 className="text-[1.4rem] font-Sans-DM text-[#25234F]/50 uppercase mb-4">terminal</h3>
 
             <div
                 onClick={() => inputRef.current?.focus({ preventScroll: true })}
-                className="flex h-[400px] sm:h-[490px] flex-col border-2 border-black bg-black  font-mono text-xs sm:text-sm text-[#affc41]"
+                className="flex h-[400px] sm:h-[490px] flex-col border-2 border-[#25234F] bg-[#25234F]  font-mono text-xs sm:text-sm text-[#DDF5F2]"
             >
                 <div className="flex items-center gap-3  px-3 py-2 text-xs">
                     <span className="flex gap-1.5" aria-hidden>
-                        <span className="size-2.5 border border-[#affc41]" />
-                        <span className="size-2.5 border border-[#affc41]" />
-                        <span className="size-2.5 bg-[#affc41]" />
+                        <span className="size-2.5 border border-[#DDF5F2]" />
+                        <span className="size-2.5 border border-[#DDF5F2]" />
+                        <span className="size-2.5 bg-[#DDF5F2]" />
                     </span>
                     <span className="truncate opacity-70">{PROMPT.replace("$", "")}</span>
                 </div>
@@ -463,7 +463,7 @@ export function Terminal() {
                             autoCapitalize="off"
                             autoCorrect="off"
                             spellCheck={false}
-                            className="min-w-0 flex-1 bg-transparent text-base md:text-sm text-white caret-[#affc41] outline-none"
+                            className="min-w-0 flex-1 bg-transparent text-base md:text-sm text-white caret-[#DDF5F2] outline-none"
                         />
                     </label>
                 </div>
