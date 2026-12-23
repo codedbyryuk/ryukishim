@@ -80,7 +80,7 @@ const AVAILABILITY = "open to freelance work and internships";
 const box = "border-[#25234F] flex-1 border-1 p-4 md:p-5";
 const heading = "text-[1.1rem] md:text-[1.4rem] font-Sans-DM text-[#25234F]/50 uppercase mb-4";
 const btn =
-    "border border-[#25234F] px-3 py-1 font-mono text-sm text-[#25234F] cursor-pointer select-none transition-colors duration-150 hover:bg-[#25234F] hover:text-[#DDF5F2]";
+    "border border-[#25234F] px-3 py-1 font-mono text-[18px] text-[#25234F] cursor-pointer select-none transition-colors duration-150 hover:bg-[#25234F] hover:text-[#DDF5F2]";
 
 function Level({ level }: { level: Level }) {
     return (
@@ -134,7 +134,7 @@ export function Stack() {
                                 </button>
                             ))}
                         </div>
-                        <p className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-xs text-[#25234F]/60">
+                        <p className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[16px] text-[#25234F]/60">
                             <span className="flex items-center gap-2"><Level level="daily" /> daily</span>
                             <span className="flex items-center gap-2"><Level level="comfortable" /> comfortable</span>
                             <span className="flex items-center gap-2"><Level level="learning" /> learning</span>
@@ -143,14 +143,14 @@ export function Stack() {
                         <div className="flex flex-col gap-5 font-mono text-base">
                             {groups.map((g) => (
                                 <div key={g.group} className="border-t border-[#25234F] pt-3">
-                                    <p className="mb-2 text-sm text-[#25234F]/60">{g.group}</p>
+                                    <p className="mb-2 text-[18px] text-[#25234F]/60">{g.group}</p>
                                     <ul className="flex flex-wrap gap-2">
                                         {g.items.map((item) => (
                                             <li
                                                 key={item.name}
                                                 title={item.level}
                                                 aria-label={`${item.name}, ${item.level}`}
-                                                className="flex items-center gap-2 border border-[#25234F] px-2.5 py-1.5 text-sm text-[#25234F] cursor-default transition-colors duration-150 hover:bg-[#25234F] hover:text-[#DDF5F2]"
+                                                className="flex items-center gap-2 border border-[#25234F] px-2.5 py-1.5 text-[18px] text-[#25234F] cursor-default transition-colors duration-150 hover:bg-[#25234F] hover:text-[#DDF5F2]"
                                             >
                                                 <span>{item.name}</span>
                                                 <Level level={item.level} />
@@ -182,7 +182,7 @@ export function Stack() {
 
                                         {isOpen && (
                                             <div className="flex flex-col gap-3 px-1 pb-4 pt-3">
-                                                <p className="text-sm text-[#25234F]/80">{o.description}</p>
+                                                <p className="text-[18px] text-[#25234F]/80">{o.description}</p>
                                                 <div className="flex flex-wrap gap-1.5">
                                                     {o.stack.map((s) => (
                                                         <span
@@ -193,7 +193,7 @@ export function Stack() {
                                                         </span>
                                                     ))}
                                                 </div>
-                                                <p className="text-xs text-[#25234F]/60">built before: {o.example}</p>
+                                                <p className="text-[16px] text-[#25234F]/60">built before: {o.example}</p>
                                             </div>
                                         )}
                                     </li>
@@ -201,7 +201,7 @@ export function Stack() {
                             })}
                         </ul>
 
-                        <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5 font-mono text-sm text-[#25234F]">
+                        <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5 font-mono text-[18px] text-[#25234F]">
                             <span className="flex items-center gap-2">
                                 <span aria-hidden className="size-2 bg-[#25234F]" />
                                 {AVAILABILITY}

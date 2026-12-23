@@ -426,9 +426,9 @@ export function Terminal() {
 
             <div
                 onClick={() => inputRef.current?.focus({ preventScroll: true })}
-                className="flex h-[400px] sm:h-[490px] flex-col border-2 border-[#25234F] bg-[#25234F]  font-mono text-xs sm:text-sm text-[#DDF5F2]"
+                className="flex h-[400px] sm:h-[490px] flex-col border-2 border-[#25234F] bg-[#25234F]  font-mono text-[16px] sm:text-[18px] text-[#DDF5F2]"
             >
-                <div className="flex items-center gap-3  px-3 py-2 text-xs">
+                <div className="flex items-center gap-3  px-3 py-2 text-[16px]">
                     <span className="flex gap-1.5" aria-hidden>
                         <span className="size-2.5 border border-[#DDF5F2]" />
                         <span className="size-2.5 border border-[#DDF5F2]" />
@@ -463,7 +463,7 @@ export function Terminal() {
                             autoCapitalize="off"
                             autoCorrect="off"
                             spellCheck={false}
-                            className="min-w-0 flex-1 bg-transparent text-base md:text-sm text-white caret-[#DDF5F2] outline-none"
+                            className="min-w-0 flex-1 bg-transparent text-base md:text-[18px] text-white caret-[#DDF5F2] outline-none"
                         />
                     </label>
                 </div>
