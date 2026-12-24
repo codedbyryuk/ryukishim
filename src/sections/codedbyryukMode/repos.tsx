@@ -32,12 +32,12 @@ export function HowIWork() {
     const last = steps.length - 1;
 
     return (
-        <section id="how-i-work" className="w-full py-10 md:py-14 px-4 md:px-10 flex flex-col gap-10 border-b-3 border-b-[#25234F] text-[#25234F]">
+        <section id="how-i-work" className="w-full py-10 md:py-14 px-4 md:px-10 flex flex-col gap-10 border-b-3 border-b-[#141414] text-[#F3933B]">
             <div>
                 <Reveal>
                     <h2 className="text-[2.2rem] md:text-[3rem] font-PixelifySans font-bold">How I work</h2>
                 </Reveal>
-                <p className="text-[1.2rem] md:text-[1.6rem] font-Sans-DM text-[#25234F]/80">
+                <p className="text-[1.2rem] md:text-[1.6rem] font-Sans-DM text-[#141414]/80">
                     From first message to launch. Pick a level.
                 </p>
             </div>
@@ -45,9 +45,9 @@ export function HowIWork() {
             <Reveal delay={0.2}>
                 <div className="relative">
                     {/* track runs between the centres of the first and last nodes */}
-                    <div aria-hidden className="absolute left-[12.5%] right-[12.5%] top-5 border-t-2 border-dashed border-[#25234F]/40">
+                    <div aria-hidden className="absolute left-[12.5%] right-[12.5%] top-5 border-t-2 border-dashed border-[#141414]/40">
                         <div
-                            className="absolute -top-0.5 left-0 h-0.5 bg-[#25234F] transition-[width] duration-500 motion-reduce:transition-none"
+                            className="absolute -top-0.5 left-0 h-0.5 bg-[#F3933B] transition-[width] duration-500 motion-reduce:transition-none"
                             style={{ width: `${(active / last) * 100}%` }}
                         />
                     </div>
@@ -62,11 +62,11 @@ export function HowIWork() {
                                     className="group flex flex-col items-center gap-3 cursor-pointer"
                                 >
                                     <span
-                                        className={`flex size-10 items-center justify-center border-2 border-[#25234F] font-PixelifySans text-lg font-bold transition-all duration-200 group-hover:-translate-y-1 ${i <= active ? "bg-[#25234F] text-[#DDF5F2]" : "bg-[#DDF5F2]"} ${i === active ? "shadow-[4px_4px_0_#000]" : ""}`}
+                                        className={`flex size-10 items-center justify-center border-2 border-[#141414] font-PixelifySans text-lg font-bold transition-all duration-200 group-hover:-translate-y-1 ${i <= active ? "bg-[#F3933B] text-[#FCF6E8]" : "bg-[#FCF6E8]"} ${i === active ? "shadow-[4px_4px_0_#141414]" : ""}`}
                                     >
                                         {i + 1}
                                     </span>
-                                    <span className={`font-PixelifySans text-base md:text-xl ${i === active ? "font-bold" : "text-[#25234F]/60"}`}>
+                                    <span className={`font-PixelifySans text-base md:text-xl ${i === active ? "font-bold" : "text-[#F3933B]/60"}`}>
                                         {s.title}
                                     </span>
                                 </button>
@@ -75,12 +75,12 @@ export function HowIWork() {
                     </ol>
                 </div>
 
-                <div aria-live="polite" className="mt-8 border-2 border-[#25234F] shadow-[7px_7px_0_#000] grid md:grid-cols-[1fr_18rem]">
+                <div aria-live="polite" className="mt-8 border-2 border-[#141414] shadow-[7px_7px_0_#141414] grid md:grid-cols-[1fr_18rem]">
                     <div className="flex flex-col gap-4 p-5 md:p-8 md:min-h-48">
                         <h3 className="font-PixelifySans text-4xl md:text-5xl font-bold">{step.title}</h3>
-                        <p className="max-w-[50ch] font-Sans-DM text-lg md:text-xl">{step.description}</p>
+                        <p className="max-w-[50ch] font-Sans-DM text-lg text-[#141414] md:text-xl">{step.description}</p>
                     </div>
-                    <div className="flex flex-col justify-between gap-6 bg-[#25234F] p-5 md:p-8 font-mono text-[#DDF5F2]">
+                    <div className="flex flex-col justify-between gap-6 bg-[#F3933B] p-5 md:p-8 font-mono text-[#FCF6E8]">
                         <div>
                             <p className="text-xs opacity-60">you get</p>
                             <p className="mt-2 text-base">{step.youGet}</p>

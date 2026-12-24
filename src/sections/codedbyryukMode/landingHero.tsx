@@ -40,7 +40,7 @@ function Sticker({ children, className = "" }: { children: React.ReactNode; clas
             dragTransition={{ bounceStiffness: 260, bounceDamping: 18 }}
             whileHover={{ rotate: -5 }}
             whileDrag={{ scale: 1.12, rotate: 6 }}
-            className={`absolute z-20 touch-none cursor-grab active:cursor-grabbing text-[#000] ${className}`}
+            className={`absolute z-20 touch-none cursor-grab active:cursor-grabbing text-[#141414] ${className}`}
         >
             {children}
         </motion.div>
@@ -49,7 +49,7 @@ function Sticker({ children, className = "" }: { children: React.ReactNode; clas
 
 const svgProps = {
     fill: "none",
-    stroke: "#000",
+    stroke: "#141414",
     strokeWidth: 3,
     strokeLinecap: "round" as const,
     strokeLinejoin: "round" as const,
@@ -84,15 +84,15 @@ function Arrow() {
 function CurrentlyBlock() {
     return (
         <div className="p-6 md:p-8 flex flex-col">
-            <p className="font-mono text-sm text-[#25234F]/50 mb-6">currently</p>
+            <p className="font-mono text-sm text-[#141414]/50 mb-6">currently</p>
             <ul className="font-mono text-base md:text-lg">
                 {currently.map((row) => (
                     <li
                         key={row.label}
-                        className="flex justify-between gap-6 border-t border-[#000] py-4 last:border-b"
+                        className="flex justify-between gap-6 border-t border-[#141414] py-4 last:border-b"
                     >
-                        <span className="text-[#25234F]/50">{row.label}</span>
-                        <span className="text-right text-[#25234F]">{row.value}</span>
+                        <span className="text-[#141414]/50">{row.label}</span>
+                        <span className="text-right text-[#141414]">{row.value}</span>
                     </li>
                 ))}
             </ul>
@@ -116,9 +116,9 @@ function ArtworkBlock() {
             <motion.figure
                 whileHover={{ rotate: 0 }}
                 initial={{ rotate: -2 }}
-                className="w-[72%] sm:w-[78%] max-w-[340px] bg-[#DDF5F2] border-2 border-[#000] p-3 shadow-[7px_7px_0_#000]"
+                className="w-[72%] sm:w-[78%] max-w-[340px] bg-[#DDF5F2] border-2 border-[#141414] p-3 shadow-[7px_7px_0_#141414]"
             >
-                <div className="relative aspect-[4/5] bg-[#000]/10 overflow-hidden">
+                <div className="relative aspect-[4/5] bg-[#141414]/10 overflow-hidden">
                     {works.map((w, i) => (
                         <motion.img
                             key={w.image}
@@ -133,8 +133,8 @@ function ArtworkBlock() {
                     ))}
                 </div>
                 <figcaption className="font-mono text-sm pt-3 flex justify-between">
-                    <span className="text-[#000]">{current.title}</span>
-                    <span className="text-[#000]/50">{current.year}</span>
+                    <span className="text-[#141414]">{current.title}</span>
+                    <span className="text-[#141414]/50">{current.year}</span>
                 </figcaption>
             </motion.figure>
         </div>
@@ -144,12 +144,12 @@ function ArtworkBlock() {
 function ToolsBlock() {
     return (
         <div className="p-6 md:p-8 flex flex-col">
-            <p className="font-mono text-sm text-[#25234F]/50 mb-6">tech stack</p>
+            <p className="font-mono text-sm text-[#141414]/50 mb-6">tech stack</p>
             <ul className="font-mono text-base md:text-lg">
                 {tools.map((t) => (
                     <li
                         key={t}
-                        className="border-t text-[#25234F] border-[#000] last:border-b px-1 py-3 cursor-default hover:bg-[#25234F] hover:text-[#DDF5F2] hover:px-3 transition-[padding,background-color,color] duration-150"
+                        className="border-t text-[#141414] border-[#141414] last:border-b px-1 py-3 cursor-default hover:bg-[#141414] hover:text-[#DDF5F2] hover:px-3 transition-[padding,background-color,color] duration-150"
                     >
                         {t}
                     </li>
@@ -199,13 +199,13 @@ export function LandingHero() {
     };
 
     return (
-       <main className="w-full border-b-3 border-b-[#000] h-full overflow-x-clip">
+       <main className="w-full border-b-3 border-b-[#141414] h-full overflow-x-clip">
             <div className="flex flex-col w-full items-center">
                 <div className="flex flex-col items-center justify-center pt-4 pb-14 md:pb-16">
                     <RiseIn>
                         <h1
                             aria-label="CODEDBYRYUK"
-                            className="font-Player2 text-[clamp(2.8rem,7.5vw,4rem)] tracking-[2px] md:text-[clamp(4rem,15vw,15rem)] md:tracking-[18px] text-center text-[#25234F] leading-none"
+                            className="font-Player2 text-[clamp(2.8rem,7.5vw,4rem)] tracking-[2px] md:text-[clamp(4rem,15vw,15rem)] md:tracking-[18px] text-center text-[#F3933B] leading-none"
                         >
                             <motion.span
                                 ref={ref}
@@ -227,7 +227,7 @@ export function LandingHero() {
                                 <motion.span
                                     aria-hidden
                                     className="absolute inset-0 flex items-center justify-center whitespace-nowrap pointer-events-none"
-                                    style={{ maskImage: revealMask, WebkitMaskImage: revealMask, color: "#DDF5F2", backgroundColor: "#25234F" }}
+                                    style={{ maskImage: revealMask, WebkitMaskImage: revealMask, color: "#DDF5F2", backgroundColor: "#141414" }}
                                 >
                                     FAHIM
                                 </motion.span>
@@ -235,13 +235,13 @@ export function LandingHero() {
                         </h1>
                     </RiseIn>
                     <Enter delay={0.4}>
-                        <p className="text-[#000] font-mono text-[1.1rem] md:text-[1.4rem] text-center px-4">- Things I build, break, and fix -</p>
+                        <p className="text-[#141414] font-mono text-[1.1rem] md:text-[1.4rem] text-center px-4">- Things I build, break, and fix -</p>
                     </Enter>
                 </div>
 
                 <Enter delay={0.5} y={40} className="w-full">
-                    <section className="relative w-full border-t-2 border-[#000]">
-                        <div className="grid grid-cols-1 md:grid-cols-[1fr_1.25fr_1fr] [&>*]:border-[#000] [&>*]:border-b-2 md:[&>*]:border-b-0 md:[&>*]:border-r-2 [&>*:last-child]:border-b-0 md:[&>*:last-child]:border-r-0">
+                    <section className="relative w-full border-t-2 border-[#141414]">
+                        <div className="grid grid-cols-1 md:grid-cols-[1fr_1.25fr_1fr] [&>*]:border-[#141414] [&>*]:border-b-2 md:[&>*]:border-b-0 md:[&>*]:border-r-2 [&>*:last-child]:border-b-0 md:[&>*:last-child]:border-r-0">
                             <CurrentlyBlock />
                             <ArtworkBlock />
                             <ToolsBlock />

@@ -76,13 +76,18 @@
   font-family: "Player2";
   src: url('/fonts/Player2.otf') format('truetype');
 }
+
 @font-face {
   font-family: "RasterForge";
   src: url('/fonts/RasterForgeRegular.ttf') format('truetype');
 }
 @font-face {
+  font-family: "JetBrainsMono";
+  src: url('/fonts/JetBrainsMono.ttf') format('truetype');
+}
+@font-face {
   font-family: "PixelifySans";
-  src: url('/fonts/PixelifySans.ttf') format('truetype');
+  src: url('/fonts/CozetteVector.ttf') format('truetype');
 }
 
 @theme {
@@ -95,6 +100,7 @@
   --font-Player2: 'Player2',sans-serif;
   --font-RasterForge: 'RasterForge',sans-serif;
   --font-PixelifySans: 'PixelifySans',sans-serif;
+  --font-JetBrainsMono: 'JetBrainsMono',sans-serif;
 }
 
 :root {

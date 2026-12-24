@@ -17,13 +17,24 @@ type Project = {
 
 const projects: Project[] = [
     {
+        title: "StashKit",
+        year: "2026",
+        type: "tool",
+        stack: ["Python", "CLI"],
+        description: "Stash is a Python CLI tool designed to eliminate boring and repetitive tasks. From organizing directories and finding duplicate files to automating project setups and managing your projects, Stash helps streamline your development workflow.",
+        role: "solo",
+        src: "/projects/stashkit_mockup.png",
+        live: "https://pypi.org/project/stashkit/",
+        repo: "https://github.com/codedbyryuk/stash",
+    },
+    {
         title: "PaperConfigs",
         year: "2026",
         type: "Web",
         stack: ["NextJs", "supabse","upstash"],
         description: "A showcase of Paper Launcher setups and JSON configs shared by r/PaperLauncher.",
         role: "solo",
-        src: "/projects/paperconfigs.png",
+        src: "/projects/paperconfigs_mockup.png",
         live: "https://paperconfigs.vercel.app",
         repo: "https://github.com/codedbyryuk/paperconfigs",
     },
@@ -34,7 +45,7 @@ const projects: Project[] = [
         stack: ["Python", "minecraft_lib"],
         description: "CLI based minecraft launcher.",
         role: "solo",
-        src: "/projects/clicraft.png",
+        src: "/projects/clicraft_mockup.png",
         live: "https://clicraft.pages.dev",
         repo: "https://github.com/codedbyryuk/CLI-Craft",
     },
@@ -60,27 +71,6 @@ const projects: Project[] = [
         live: "https://firesidetalk.pages.dev"
     },
     {
-        title: "StashKit",
-        year: "2026",
-        type: "tool",
-        stack: ["Python", "CLI"],
-        description: "Stash is a Python CLI tool designed to eliminate boring and repetitive tasks. From organizing directories and finding duplicate files to automating project setups and managing your projects, Stash helps streamline your development workflow.",
-        role: "solo",
-        src: "/projects/stashkit.png",
-        live: "https://pypi.org/project/stashkit/",
-        repo: "https://github.com/codedbyryuk/stash",
-    },
-    {
-        title: "Vaultic",
-        year: "2026",
-        type: "software",
-        stack: ["Go", "Fyne"],
-        description: "Stash is a Python CLI tool designed to eliminate boring and repetitive tasks. From organizing directories and finding duplicate files to automating project setups and managing your projects, Stash helps streamline your development workflow.",
-        role: "solo",
-        src: "/projects/vaultic.png",
-        repo: "https://github.com/codedbyryuk/vaultic",
-    },
-    {
         title: "Grydle",
         year: "In Development",
         src: "/projects/grydle.png",
@@ -92,7 +82,7 @@ const projects: Project[] = [
 ];
 
 const btn =
-    "border border-[#25234F] px-3 py-1 font-mono text-[18px] text-[#25234F] cursor-pointer select-none transition-colors duration-150 hover:bg-[#25234F] hover:text-[#DDF5F2]";
+    "border border-[#141414] px-3 py-1 font-mono text-[18px] text-[#141414] cursor-pointer select-none transition-colors duration-150 hover:bg-[#F3933B] hover:text-[#DDF5F2]";
 
 const numbered = projects.map((p, i) => ({
     ...p,
@@ -108,7 +98,7 @@ function Shot({ project, large = false }: { project: Entry; large?: boolean }) {
 
     if (!project.src || failed) {
         return (
-            <div className="flex aspect-[16/10] w-full flex-col justify-between bg-[#25234F] p-4 font-mono text-[#DDF5F2]">
+            <div className="flex aspect-[16/10] w-full flex-col justify-between bg-[#F3933B] p-4 font-mono text-[#DDF5F2]">
                 <span className="text-[16px] opacity-60">[ no preview ]</span>
                 <div>
                     <p className={`${large ? "text-2xl" : "text-lg"} font-bold leading-tight`}>{project.title}</p>
@@ -128,8 +118,8 @@ function Shot({ project, large = false }: { project: Entry; large?: boolean }) {
             onError={() => setFailed(true)}
             className={
                 large
-                    ? "block w-full h-auto max-h-[62dvh] md:max-h-[80dvh] object-contain bg-white select-none"
-                    : "block aspect-[16/10] w-full object-cover object-top bg-white"
+                    ? "block w-full h-auto max-h-[62dvh] md:max-h-[80dvh] object-contain bg-[#F3933B] select-none"
+                    : "block aspect-[16/10] w-full object-contain object-top bg-[#F3933B]"
             }
         />
     );
@@ -188,23 +178,23 @@ export function Projects() {
     const picked = filtered[selected] ?? filtered[0];
 
     return (
-        <section id="projects" className="w-full py-10 md:py-14 px-4 md:px-10 flex flex-col gap-8 border-b-3 border-b-[#25234F]">
+        <section id="projects" className="w-full py-10 md:py-14 px-4 md:px-10 flex flex-col gap-8 border-b-3 border-b-[#141414]">
             <div className="flex flex-col gap-6">
                 <div>
                     <Reveal>
-                        <h2 className="text-[2.2rem] md:text-[3rem] font-PixelifySans font-bold text-[#25234F]">Projects</h2>
+                        <h2 className="text-[2.2rem] md:text-[3rem] font-PixelifySans font-bold text-[#F3933B]">Projects</h2>
                     </Reveal>
-                    <p className="text-[1.2rem] md:text-[1.6rem] font-Sans-DM text-[#25234F]/80">Things I have built.</p>
+                    <p className="text-[1.2rem] md:text-[1.6rem] font-Sans-DM text-[#141414]/80">Things I have built.</p>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-[#25234F]/30 pb-3 font-mono text-[18px] text-[#25234F]">
+                <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-[#F3933B]/30 pb-3 font-mono text-[18px] text-[#F3933B]">
                     {types.map((t) => (
                         <button
                             key={t}
                             type="button"
                             aria-pressed={t === filter}
                             onClick={() => changeFilter(t)}
-                            className={`cursor-pointer underline-offset-8 hover:underline ${t === filter ? "underline decoration-2" : "text-[#25234F]/60"}`}
+                            className={`cursor-pointer underline-offset-8 hover:underline ${t === filter ? "underline decoration-2" : "text-[#141414]/60"}`}
                         >
                             {t}
                         </button>
@@ -215,23 +205,23 @@ export function Projects() {
                 </div>
             </div>
 
-            <Reveal className="grid border-2 border-[#25234F] shadow-[7px_7px_0_#000] lg:grid-cols-[1fr_22rem]">
+            <Reveal className="grid border-2 border-[#141414] shadow-[7px_7px_0_#141414] lg:grid-cols-[1fr_22rem]">
                 <div className="flex min-w-0 flex-col">
                     <button
                         type="button"
                         onClick={() => setOpen(selected)}
                         aria-label={`open ${picked.title}`}
-                        className="group relative block w-full cursor-pointer border-b-2 border-[#25234F]"
+                        className="group relative block w-full cursor-pointer border-b-2 border-[#141414]"
                     >
                         <Shot key={picked.title} project={picked} />
-                        <span className="absolute bottom-3 right-3 bg-[#25234F] px-3 py-1 font-mono text-[18px] text-[#DDF5F2] group-hover:underline">
+                        <span className="absolute bottom-3 right-3 bg-[#F3933B] px-3 py-1 font-mono text-[18px] text-[#DDF5F2] group-hover:underline">
                             view details
                         </span>
                     </button>
-                    <div aria-live="polite" className="flex flex-1 flex-col gap-3 p-4 md:p-6 text-[#25234F]">
-                        <h3 className="font-PixelifySans text-3xl md:text-4xl font-bold">{picked.title}</h3>
-                        <p className="max-w-[60ch] text-[1.3rem] font-Sans-DM line-clamp-3">{picked.description}</p>
-                        <div className="flex flex-wrap gap-1.5">
+                    <div aria-live="polite" className="flex flex-1 flex-col gap-3 p-4 md:p-6 ">
+                        <h3 className="font-PixelifySans text-3xl md:text-4xl text-[#F3933B] font-bold">{picked.title}</h3>
+                        <p className="max-w-[60ch] text-[1.3rem] font-Sans-DM text-[#141414] line-clamp-3">{picked.description}</p>
+                        <div className="flex text-[#141414] flex-wrap gap-1.5">
                             {picked.stack.map((t) => (
                                 <Tag key={t}>{t}</Tag>
                             ))}
@@ -239,14 +229,14 @@ export function Projects() {
                     </div>
                 </div>
 
-                <ul className="order-first flex overflow-x-auto border-b-2 border-[#25234F] lg:order-none lg:flex-col lg:overflow-visible lg:border-b-0 lg:border-l-2">
+                <ul className="order-first flex overflow-x-auto border-b-2 border-[#141414] lg:order-none lg:flex-col lg:overflow-visible lg:border-b-0 lg:border-l-2">
                     {filtered.map((p, i) => (
-                        <li key={p.title} className="shrink-0 border-r border-[#25234F] lg:flex-1 lg:border-r-0 lg:border-b lg:last:border-b-0">
+                        <li key={p.title} className="shrink-0 border-r border-[#141414] lg:flex-1 lg:border-r-0 lg:border-b lg:last:border-b-0">
                             <button
                                 type="button"
                                 aria-pressed={p.title === picked.title}
                                 onClick={() => setSelected(i)}
-                                className={`flex h-full w-full items-center justify-between gap-4 px-4 py-3 text-left cursor-pointer transition-colors duration-150 ${p.title === picked.title ? "bg-[#25234F] text-[#DDF5F2]" : "text-[#25234F] hover:bg-[#25234F]/10"}`}
+                                className={`flex h-full w-full items-center justify-between gap-4 px-4 py-3 text-left cursor-pointer transition-colors duration-150 ${p.title === picked.title ? "bg-[#F3933B] text-[#DDF5F2]" : "text-[#F3933B] hover:bg-[#F3933B]/10"}`}
                             >
                                 <span className="whitespace-nowrap font-PixelifySans text-2xl font-bold">{p.title}</span>
                                 <span className="hidden font-mono text-[16px] opacity-60 lg:block">{p.year}</span>
@@ -287,33 +277,33 @@ export function Projects() {
                                     initial={{ opacity: 0 }}
                                     animate={{ opacity: 1 }}
                                     transition={{ duration: 0.2 }}
-                                    className="flex-1 min-w-0 self-center border-2 border-[#25234F] shadow-[7px_7px_0_#000]"
+                                    className="flex-1 min-w-0 self-center border-2 border-[#F3933B] shadow-[7px_7px_0_#141414]"
                                 >
                                     <Shot key={current.title} project={current} large />
                                 </motion.div>
 
-                                <aside className="w-full md:w-[300px] shrink-0 flex flex-col border-2 border-[#25234F] font-mono text-[18px] text-[#25234F]">
-                                    <div className="p-4 border-b border-[#25234F]">
-                                        <p className="text-[#25234F]/60">{current.no}</p>
+                                <aside className="w-full md:w-[300px] shrink-0 flex flex-col border-2 border-[#141414] font-mono text-[18px] text-[#141414]">
+                                    <div className="p-4 border-b border-[#141414]">
+                                        <p className="text-[#141414]/60">{current.no}</p>
                                         <h3 className="mt-1 font-Sans-DM font-bold text-[1.3rem] md:text-[1.6rem] leading-tight">{current.title}</h3>
                                     </div>
-                                    <p className="px-4 py-3 border-b border-[#25234F]">{current.description}</p>
-                                    <div className="flex flex-wrap text-[16px] gap-1.5 px-4 py-3 border-b border-[#25234F]">
+                                    <p className="px-4 py-3 border-b border-[#141414]">{current.description}</p>
+                                    <div className="flex flex-wrap text-[16px] gap-1.5 px-4 py-3 border-b border-[#141414]">
                                         {current.stack.map((s) => (
                                             <Tag key={s}>{s}</Tag>
                                         ))}
                                     </div>
-                                    <div className="flex justify-between px-4 py-3 border-b border-[#25234F]">
-                                        <span className="text-[#25234F]/60">year</span>
+                                    <div className="flex justify-between px-4 py-3 border-b border-[#141414]">
+                                        <span className="text-[#141414]/60">year</span>
                                         <span>{current.year}</span>
                                     </div>
-                                    <div className="flex justify-between px-4 py-3 border-b border-[#25234F]">
-                                        <span className="text-[#25234F]/60">type</span>
+                                    <div className="flex justify-between px-4 py-3 border-b border-[#141414]">
+                                        <span className="text-[#141414]/60">type</span>
                                         <span>{current.type}</span>
                                     </div>
                                     {current.role && (
-                                        <div className="flex justify-between px-4 py-3 border-b border-[#25234F]">
-                                            <span className="text-[#25234F]/60">role</span>
+                                        <div className="flex justify-between px-4 py-3 border-b border-[#141414]">
+                                            <span className="text-[#141414]/60">role</span>
                                             <span>{current.role}</span>
                                         </div>
                                     )}
@@ -333,7 +323,7 @@ export function Projects() {
                                     )}
 
                                     <div className="mt-auto p-4 flex flex-col gap-3">
-                                        <span className="text-[#25234F]/60">{(open ?? 0) + 1} / {filtered.length}</span>
+                                        <span className="text-[#141414]/60">{(open ?? 0) + 1} / {filtered.length}</span>
                                         <div className="flex gap-2">
                                             <button type="button" className={btn} onClick={() => step(-1)} aria-label="previous project">
                                                 prev

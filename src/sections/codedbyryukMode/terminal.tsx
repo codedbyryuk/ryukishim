@@ -26,9 +26,7 @@ const PROJECTS = [
 
 const FORTUNES = [
     "It works on my machine.",
-    "There are two hard things: cache invalidation, naming things, and off-by-one errors.",
-    "Weeks of coding can save you hours of planning.",
-    "A bug is just an undocumented feature with bad PR.",
+    "Ther just an undocumented feature with bad PR.",
     "I'll just rewrite it. It'll be quick. (famous last words)",
     "Real programmers count from zero.",
 ];
@@ -101,7 +99,7 @@ export function Terminal() {
                 key={c}
                 type="button"
                 onClick={() => runRef.current(c)}
-                className="cursor-pointer underline underline-offset-4 hover:bg-[#DDF5F2] hover:text-[#25234F]"
+                className="cursor-pointer underline underline-offset-4 hover:bg-[#F3933B] hover:text-[#141414]"
             >
                 {label ?? c}
             </button>
@@ -114,7 +112,7 @@ export function Terminal() {
                 href={href}
                 target={href.startsWith("http") ? "_blank" : undefined}
                 rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="underline underline-offset-4 hover:bg-[#DDF5F2] hover:text-[#25234F]"
+                className="underline underline-offset-4 hover:bg-[#F3933B] hover:text-[#141414]"
             >
                 {label}
             </a>
@@ -291,7 +289,7 @@ export function Terminal() {
                     </span>,
                     <span>
                         <span className="inline-block w-20 opacity-60">theme</span>
-                        #DDF5F2 on #25234F
+                        #F3933B on #141414
                     </span>,
                 ]);
             case "uptime":
@@ -422,17 +420,17 @@ export function Terminal() {
 
     return (
         <div className="flex flex-col">
-            <h3 className="text-[1.4rem] font-Sans-DM text-[#25234F]/50 uppercase mb-4">terminal</h3>
+            <h3 className="text-[1.4rem] font-Sans-DM text-[#141414]/50 uppercase mb-4">terminal</h3>
 
             <div
                 onClick={() => inputRef.current?.focus({ preventScroll: true })}
-                className="flex h-[400px] sm:h-[490px] flex-col border-2 border-[#25234F] bg-[#25234F]  font-mono text-[16px] sm:text-[18px] text-[#DDF5F2]"
+                className="flex h-[400px] sm:h-[490px] flex-col border-2 border-[#141414] bg-[#141414]  font-mono text-[16px] sm:text-[18px] text-[#F3933B]"
             >
                 <div className="flex items-center gap-3  px-3 py-2 text-[16px]">
                     <span className="flex gap-1.5" aria-hidden>
-                        <span className="size-2.5 border border-[#DDF5F2]" />
-                        <span className="size-2.5 border border-[#DDF5F2]" />
-                        <span className="size-2.5 bg-[#DDF5F2]" />
+                        <span className="size-2.5 border border-[#F3933B]" />
+                        <span className="size-2.5 border border-[#F3933B]" />
+                        <span className="size-2.5 bg-[#F3933B]" />
                     </span>
                     <span className="truncate opacity-70">{PROMPT.replace("$", "")}</span>
                 </div>
@@ -463,7 +461,7 @@ export function Terminal() {
                             autoCapitalize="off"
                             autoCorrect="off"
                             spellCheck={false}
-                            className="min-w-0 flex-1 bg-transparent text-base md:text-[18px] text-white caret-[#DDF5F2] outline-none"
+                            className="min-w-0 flex-1 bg-transparent text-base md:text-[18px] text-white caret-[#F3933B] outline-none"
                         />
                     </label>
                 </div>
