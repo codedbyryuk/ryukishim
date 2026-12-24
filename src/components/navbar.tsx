@@ -60,7 +60,7 @@ export function Navbar({ mode, onSwitch }: NavProps) {
                     </button>
                 </li>
 
-                <li> <img src={mode === "personal" ? "/logo1.svg" : "logo2.svg"} width="30" /> </li>
+                <li> <img src={mode === "personal" ? "/logo1.svg" : "/devMode.png"} width="50" /> </li>
 
                 <li>
                     <button

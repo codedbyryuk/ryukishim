@@ -26,6 +26,23 @@ const currently = [
     { label: 'learning', value: 'Golang' },
 ];
 
+const shots = [
+    { title: "Grydle", image: "/projects/grydle.png" },
+    { title: "PaperConfigs", image: "/projects/paperconfigs_mockup.png" },
+    { title: "FireSideTalks", image: "/projects/firesidetalk.png" },
+    { title: "Pokemon Bid Wars", image: "/projects/pokemonbidwars.png" },
+    { title: "StashKit", image: "/projects/stashkit_mockup.png" },
+    { title: "CLI-Craft", image: "/projects/clicraft_mockup.png" },
+];
+
+const spots = [
+    "left-0 top-0 -rotate-3",
+    "right-0 top-[13.8%] rotate-2",
+    "left-[3%] top-[27.6%] rotate-1",
+    "right-[2%] top-[41.4%] -rotate-2",
+    "left-0 top-[55.2%] -rotate-1",
+    "right-0 top-[69%] rotate-3",
+];
 
 const tools = ['Python', 'Javascipt', 'Typescipt', 'Java', 'Next.Js', 'React Native', 'GO', 'C/C++'];
 
@@ -99,44 +116,29 @@ function CurrentlyBlock() {
         </div>
     );
 }
-function ArtworkBlock() {
-    const reduce = useReducedMotion();
-    const [active, setActive] = useState(0);
-
-
-    useEffect(() => {
-        const id = setInterval(() => setActive((i) => (i + 1) % works.length), 4000);
-        return () => clearInterval(id);
-    }, []);
-
-    const current = works[active];
-
+function CodeBlock() {
     return (
         <div className="p-6 md:p-8 flex items-center justify-center">
-            <motion.figure
-                whileHover={{ rotate: 0 }}
-                initial={{ rotate: -2 }}
-                className="w-[72%] sm:w-[78%] max-w-[340px] bg-[#DDF5F2] border-2 border-[#141414] p-3 shadow-[7px_7px_0_#141414]"
-            >
-                <div className="relative aspect-[4/5] bg-[#141414]/10 overflow-hidden">
-                    {works.map((w, i) => (
-                        <motion.img
-                            key={w.image}
-                            src={w.image}
-                            alt={w.title}
+            <div className="relative aspect-[4/5] w-full max-w-[400px]">
+                {shots.map((s, i) => (
+                    <a
+                        key={s.title}
+                        href="#projects"
+                        aria-label={`${s.title}, see projects`}
+                        className={`group absolute w-[64%] border-2 border-[#141414] bg-[#F3933B] p-1.5 shadow-[5px_5px_0_#141414] transition duration-200 hover:z-10 hover:rotate-0 hover:scale-110 focus-visible:z-10 focus-visible:rotate-0 focus-visible:scale-110 motion-reduce:transition-none ${spots[i]}`}
+                    >
+                        <img
+                            src={s.image}
+                            alt=""
                             draggable={false}
-                            initial={false}
-                            className="absolute inset-0 w-full h-full object-cover"
-                            animate={{ opacity: i === active ? 1 : 0 }}
-                            transition={{ duration: reduce ? 0 : 0.6, ease: "easeInOut" }}
+                            className="block aspect-[16/10] w-full object-cover object-top bg-white"
                         />
-                    ))}
-                </div>
-                <figcaption className="font-mono text-sm pt-3 flex justify-between">
-                    <span className="text-[#141414]">{current.title}</span>
-                    <span className="text-[#141414]/50">{current.year}</span>
-                </figcaption>
-            </motion.figure>
+                        <span className="absolute bottom-3 left-3 bg-[#141414] px-2 py-0.5 font-mono text-[16px] text-[#DDF5F2] opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100">
+                            {s.title}
+                        </span>
+                    </a>
+                ))}
+            </div>
         </div>
     );
 }
@@ -180,7 +182,7 @@ export function LandingHero() {
 
     const revealMask = useMotionTemplate`radial-gradient(circle ${r}px at ${x}px ${y}px, black 100%, transparent 100%)`;
 
-    const baseMask = useMotionTemplate`radial-gradient(circle ${r}px at ${x}px ${y}px, transparent 94%, black 100%)`;
+    const baseMask = useMotionTemplate`radial-gradient(circle ${r}px at ${x}px ${y}px, transparent 94%, #F3933B 100%)`;
 
     const move = (e: React.PointerEvent<HTMLSpanElement>) => {
         const rect = e.currentTarget.getBoundingClientRect();
@@ -227,7 +229,7 @@ export function LandingHero() {
                                 <motion.span
                                     aria-hidden
                                     className="absolute inset-0 flex items-center justify-center whitespace-nowrap pointer-events-none"
-                                    style={{ maskImage: revealMask, WebkitMaskImage: revealMask, color: "#DDF5F2", backgroundColor: "#141414" }}
+                                    style={{ maskImage: revealMask, WebkitMaskImage: revealMask, color: "#FCF6E8", backgroundColor: "#F3933B" }}
                                 >
                                     FAHIM
                                 </motion.span>
@@ -243,7 +245,7 @@ export function LandingHero() {
                     <section className="relative w-full border-t-2 border-[#141414]">
                         <div className="grid grid-cols-1 md:grid-cols-[1fr_1.25fr_1fr] [&>*]:border-[#141414] [&>*]:border-b-2 md:[&>*]:border-b-0 md:[&>*]:border-r-2 [&>*:last-child]:border-b-0 md:[&>*:last-child]:border-r-0">
                             <CurrentlyBlock />
-                            <ArtworkBlock />
+                            <CodeBlock />
                             <ToolsBlock />
                         </div>
 
