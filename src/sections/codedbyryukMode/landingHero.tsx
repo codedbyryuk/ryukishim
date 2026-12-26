@@ -99,10 +99,31 @@ function Scribble() {
     );
 }
 
-function Arrow() {
+function Pin() {
     return (
-        <svg viewBox="0 0 100 70" {...svgProps}>
-            <path d="M6 38 C30 28 60 32 90 36 M72 18 L92 36 L72 56" />
+        <svg viewBox="0 0 100 100" {...svgProps}>
+            <path
+                d="M50 8
+                   C65 8 76 19 76 34
+                   C76 43 71 50 64 55
+                   L64 68
+                   L36 68
+                   L36 55
+                   C29 50 24 43 24 34
+                   C24 19 35 8 50 8 Z"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="3"
+                strokeLinejoin="round"
+                strokeLinecap="round"
+            />
+            <path
+                d="M50 68 L50 96"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="3"
+                strokeLinecap="round"
+            />
         </svg>
     );
 }
@@ -159,23 +180,35 @@ function ToolsBlock() {
             <p className="font-mono text-[16px] text-[#141414]/50 mb-6">Open-Source Corner</p>
             <div className="flex flex-col h-full">
                 <div>
-                <div className="border-t flex flex-col gap-3 border-[#141414]/30 py-4 border-b">
-                    <span className="text-[#141414] flex items-center justify-between text-[1.4rem] font-mono font-bold">CodeItThru  <SquareArrowUpRightExit size={16}/> </span>
-                    <p className="text-[#141414]/70">An open-source collective. Built around learning and creating together.</p>
-                </div>
-                <div className=" flex flex-col gap-3 border-[#141414]/30 py-4 border-b">
-                    <span className="text-[#141414] flex items-center justify-between text-[1.4rem] font-mono font-bold">Github Profile <SquareArrowUpRightExit size={16}/> </span>
-                    <p className="text-[#141414]/70">Where I develop, document, and share my work.</p>
-                </div>
+                    <div className="border-t flex flex-col gap-3 border-[#141414]/30 py-4 border-b">
+                        <a href="http://github.com/codeitthru" target="_blank" rel="noopener noreferrer">
+                            <span className="text-[#141414] flex items-center justify-between text-[1.4rem] font-mono hover:text-[#F3933B] hover:cursor-pointer font-bold">CodeItThru  <SquareArrowUpRightExit size={16} /> </span>
+                        </a>
+                        <p className="text-[#141414]/70">An open-source collective. Built around learning and creating together.</p>
+                    </div>
+                    <div className=" flex flex-col gap-3 border-[#141414]/30 py-4 border-b">
+                        <a href="https://github.com/codedbyryuk" target="_blank">
+                            <span className="text-[#141414] flex items-center justify-between text-[1.4rem] font-mono hover:text-[#F3933B] hover:cursor-pointer font-bold">GitHub Profile <SquareArrowUpRightExit size={16} /> </span>
+                        </a>
+                        <p className="text-[#141414]/70">Where I develop, document, and share my work.</p>
+                    </div>
                 </div>
                 <div className="mt-auto flex flex-col gap-5 border-[#141414]/30 py-4 ">
                     <span className="text-[#141414] flex items-center justify-between text-[1.4rem] font-mono font-bold">Elsewhere</span>
-                    <div className="flex flex row justify-center gap-18">
-                        <FaInstagram className="hover:-translate-y-1 hover:text-[#F3933B]" color="#141414" size={32}/>
-                        <FaRedditAlien color="#141414" size={32}/>
-                        <FaXTwitter color="#141414" size={32}/>
-                        <FaDev color="#141414" size={32}/>
-                        
+                    <div className="flex flex row justify-between ">
+                        <a href="https://instagram.com/codedbyryuk" target="_blank">
+                            <FaInstagram className="hover:-translate-y-1 hover:text-[#F3933B] text-[#141414] hover:cursor-pointer" size={34} />
+                        </a>
+                        <a href="https://reddit.com/u/RyukUsesArchBtw" target="_blank">
+                            <FaRedditAlien className="hover:-translate-y-1 hover:text-[#F3933B] text-[#141414] hover:cursor-pointer" size={34} />
+                        </a>
+                        <a href="https://x.com/codedbyryuk" target="_blank">
+                            <FaXTwitter className="hover:-translate-y-1 hover:text-[#F3933B] text-[#141414] hover:cursor-pointer" size={34} />
+                        </a>
+                        <a href="https://dev.to/codedbyryuk" target="_blank">
+                            <FaDev className="hover:-translate-y-1 hover:text-[#F3933B] text-[#141414] hover:cursor-pointer" size={34} />
+                        </a>
+
                     </div>
                 </div>
             </div>
@@ -223,7 +256,7 @@ export function LandingHero() {
     };
 
     return (
-       <main className="w-full border-b-3 border-b-[#141414] h-full overflow-x-clip">
+        <main className="w-full border-b-3 border-b-[#141414] h-full overflow-x-clip">
             <div className="flex flex-col w-full items-center">
                 <div className="flex flex-col items-center justify-center pt-4 pb-14 md:pb-16">
                     <RiseIn>
@@ -279,7 +312,7 @@ export function LandingHero() {
                             <Scribble />
                         </Sticker>
                         <Sticker className="hidden md:block w-24 h-16 -top-8 left-[46%] -rotate-3">
-                            <Arrow />
+                            <Pin />
                         </Sticker>
                     </section>
                 </Enter>

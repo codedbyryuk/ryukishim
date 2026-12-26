@@ -130,8 +130,8 @@ export function Terminal() {
 
     const aboutOut = () =>
         rows([
-            `${ME.name}. ${ME.role}.`,
-            "Into programming and pretty much anything I find interesting.",
+            `${ME.name}. ${ME.role}. Open-source enthusiast.`,
+            "Building things and contributing to open source.",
             "A bit of a perfectionist, always curious, and rarely satisfied with the first attempt.",
         ]);
 
@@ -277,8 +277,8 @@ export function Terminal() {
                         {ME.role}
                     </span>,
                     <span>
-                        <span className="inline-block w-20 opacity-60">stack</span>
-                        {STACK.flatMap((g) => g.items).slice(0, 4).join(", ")}
+                        <span className="inline-block w-20 opacity-60">OS</span>
+                        Arch Linux
                     </span>,
                     <span>
                         <span className="inline-block w-20 opacity-60">editor</span>
@@ -290,7 +290,7 @@ export function Terminal() {
                     </span>,
                     <span>
                         <span className="inline-block w-20 opacity-60">theme</span>
-                        #F3933B on #141414
+                        #F3933B on #FCF6E8
                     </span>,
                 ]);
             case "uptime":

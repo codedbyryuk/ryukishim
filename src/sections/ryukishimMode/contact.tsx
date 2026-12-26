@@ -4,9 +4,9 @@ import { useEffect, useRef, useState } from "react";
 
 const EMAIL = "ryukisfahim@gmail.com";
 
-const LOCATION = { label: "Guwahati", timeZone: "UTC" };
+const LOCATION = { label: "Guwahati", timeZone: "UCT" };
 
-const SIGNATURE = "/art/signature.svg";
+const SIGNATURE = "/perMode.png";
 
 const links = [
     { label: "email", handle: EMAIL, href: `mailto:${EMAIL}` },
@@ -114,21 +114,13 @@ export function Contact() {
 
             <footer className="flex flex-col gap-6 border-t-2 border-black pt-6 md:flex-row md:items-end md:justify-between">
                 <div className="flex flex-col gap-3">
-                    {!sigFailed && (
-                        <img
-                            src={SIGNATURE}
-                            alt="Fahim's signature"
-                            draggable={false}
-                            onError={() => setSigFailed(true)}
-                            className="w-[min(60vw,300px)] select-none"
-                        />
-                    )}
-                    <p className="font-mono text-xs sm:text-sm text-black/60">
-                        © <span suppressHydrationWarning>{new Date().getFullYear()}</span> Fahim Akhtar.  Built from scratch, no template.
+                    
+                    <p className="font-mono text-[16px] sm:text-[16px] text-black/60">
+                        © <span suppressHydrationWarning>2026</span> Fahim Akhtar.  Built from scratch, no template.
                     </p>
                 </div>
 
-                <div className="flex flex-col gap-2 font-mono text-sm text-black md:items-end">
+                <div className="flex flex-col gap-2 font-mono text-[16px] text-black md:items-end">
                     <span suppressHydrationWarning>
                         {LOCATION.label}, {time || "--:--"}
                     </span>

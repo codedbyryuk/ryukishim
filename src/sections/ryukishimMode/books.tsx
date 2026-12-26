@@ -23,9 +23,6 @@ const books: Book[] = [
     { title: "Murder on the Orient Express", cover: "/books/orient-express.webp", author: "Christie Agatha", year: "Haven't read", pages: 540, rating: 0 },
     { title: "And There Were None", cover: "/books/and-there-were-none.webp", author: "Christie Agatha", year: "Haven't read", pages: 180, rating: 0 },
     { title: "Ikigai", author: "Author Seven", cover: "/books/ikigai.png", year: "2025", pages: 360, rating: 1, thought: "Overhyped, waste of money and time." },
-    { title: "Book title eight", author: "Author Eight", year: "2024", pages: 410, rating: 3 },
-    { title: "Book title nine", author: "Author Nine", year: "2024", pages: 260, rating: 5 },
-    { title: "Book title ten", author: "Author Ten", year: "2024", pages: 330, rating: 4 },
 ];
 
 const PALETTE = [

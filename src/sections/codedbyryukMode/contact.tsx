@@ -10,7 +10,7 @@ const SIGNATURE = "/art/signature.svg";
 
 const links = [
     { label: "email", handle: EMAIL, href: `mailto:${EMAIL}` },
-    { label: "github", handle: "@codedbyryuk", href: "https://github.com/codebyryuk" },
+    { label: "github", handle: "@codedbyryuk", href: "https://github.com/codedbyryuk" },
     { label: "instagram", handle: "@codedbyryuk", href: "https://instagram.com/codedbyryuk" },
     { label: "X/twitter", handle: "@codedbyryuk", href: "https://x.com/codedbyryuk" },
 ];
@@ -124,7 +124,7 @@ export function Contact() {
                             />
                         )}
                         <p className="font-mono text-xs sm:text-sm text-[#141414]/60">
-                            © <span suppressHydrationWarning>{new Date().getFullYear()}</span> Fahim Akhtar.  Built from scratch, no template.
+                            © <span suppressHydrationWarning>2026</span> Fahim Akhtar.  Built from scratch, no template.
                         </p>
                     </div>
 

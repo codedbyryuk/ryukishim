@@ -14,10 +14,10 @@ const sections = [
 const sections2 = [
     { name: "About", id: "about" },
     { name: "Projects", id: "projects" },
-    { name: "Repos", id: "repos" },
+    { name: "How I work", id: "how-i-work" },
     { name: "Stack", id: "stack" },
     { name: "Contact", id: "contact" },
-]
+];
 
 const themes = {
     personal: {
@@ -38,17 +38,20 @@ interface NavProps {
 export function Navbar({ mode, onSwitch }: NavProps) {
     const [isOpen, setIsOpen] = useState(false);
     const theme = mode === "personal" ? themes.personal : themes.developer;
+    const links = mode === "personal" ? sections : sections2;
 
     return (
         <nav
-            className={`w-full sticky top-0 z-50 px-5 border-b-3 py-5 transition-colors duration-300 ${theme.nav}`}
+            className={`w-full sticky top-0 z-50 px-3 md:px-5 border-b-3 py-3 md:py-5 transition-colors duration-300 ${theme.nav}`}
         >
-            <ul className="flex justify-evenly items-center">
-
+            {/* three equal columns keep the logo exactly in the middle */}
+            <ul className="grid grid-cols-3 items-center justify-items-center text-sm md:text-base">
                 <li>
                     <button
+                        type="button"
+                        aria-expanded={isOpen}
                         onClick={() => setIsOpen(!isOpen)}
-                        className="flex items-center gap-2 cursor-pointer"
+                        className="flex items-center gap-1.5 md:gap-2 py-2 cursor-pointer"
                     >
                         Explore
                         <motion.span
@@ -60,18 +63,24 @@ export function Navbar({ mode, onSwitch }: NavProps) {
                     </button>
                 </li>
 
-                <li> <img src={mode === "personal" ? "/perMode.png" : "/devMode.png"} width="50" /> </li>
+                <li>
+                    <img
+                        src={mode === "personal" ? "/perMode.png" : "/devMode.png"}
+                        alt=""
+                        className="w-10 md:w-[50px] h-auto"
+                    />
+                </li>
 
                 <li>
                     <button
+                        type="button"
                         onClick={onSwitch}
-                        className="flex gap-2 cursor-pointer"
+                        className="flex items-center gap-1.5 md:gap-2 py-2 cursor-pointer"
                     >
                         {mode === "personal" ? "Developer" : "Personal"}
-                        <RefreshCcw />
+                        <RefreshCcw className="size-4 md:size-6" />
                     </button>
                 </li>
-
             </ul>
 
             <AnimatePresence>
@@ -83,47 +92,21 @@ export function Navbar({ mode, onSwitch }: NavProps) {
                         transition={{ duration: 0.3, ease: "easeInOut" }}
                         className="overflow-hidden"
                     >
-                        <div className="flex justify-center gap-10 pt-6 pb-2">
-                            {mode === "personal" ? (
-                                
-                                    sections.map((section, index) => (
-                                        <motion.a
-                                            key={section.id}
-                                            href={`#${section.id}`}
-                                            initial={{ opacity: 0, y: -10 }}
-                                            animate={{ opacity: 1, y: 0 }}
-                                            exit={{ opacity: 0, y: -10 }}
-                                            transition={{
-                                                duration: 0.2,
-                                                delay: index * 0.06,
-                                            }}
-                                            onClick={() => setIsOpen(false)}
-                                            className={`transition-colors ${theme.link}`}
-                                        >
-                                            {section.name}
-                                        </motion.a>
-                                    ))
-                                
-                            ): (
-                                sections2.map((section, index) => (
-                                        <motion.a
-                                            key={section.id}
-                                            href={`#${section.id}`}
-                                            initial={{ opacity: 0, y: -10 }}
-                                            animate={{ opacity: 1, y: 0 }}
-                                            exit={{ opacity: 0, y: -10 }}
-                                            transition={{
-                                                duration: 0.2,
-                                                delay: index * 0.06,
-                                            }}
-                                            onClick={() => setIsOpen(false)}
-                                            className={`transition-colors ${theme.link}`}
-                                        >
-                                            {section.name}
-                                        </motion.a>
-                                    ))
-                            )}
-
+                        <div className="flex flex-col items-center gap-1 pt-4 sm:flex-row sm:justify-center sm:gap-6 md:gap-10 md:pt-6 pb-2">
+                            {links.map((section, index) => (
+                                <motion.a
+                                    key={section.id}
+                                    href={`#${section.id}`}
+                                    initial={{ opacity: 0, y: -10 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={{ opacity: 0, y: -10 }}
+                                    transition={{ duration: 0.2, delay: index * 0.06 }}
+                                    onClick={() => setIsOpen(false)}
+                                    className={`w-full py-2 text-center transition-colors sm:w-auto sm:py-0 ${theme.link}`}
+                                >
+                                    {section.name}
+                                </motion.a>
+                            ))}
                         </div>
                     </motion.div>
                 )}

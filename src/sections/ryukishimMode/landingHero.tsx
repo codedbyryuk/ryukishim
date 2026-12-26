@@ -83,8 +83,8 @@ function Arrow() {
 function CurrentlyBlock() {
     return (
         <div className="p-6 md:p-8 flex flex-col">
-            <p className="font-mono text-sm text-black/50 mb-6">currently</p>
-            <ul className="font-mono text-base md:text-lg">
+            <p className="font-mono text-[16px] text-black/50 mb-6">currently</p>
+            <ul className="font-mono text-base md:text-[18px]">
                 {currently.map((row) => (
                     <li
                         key={row.label}
@@ -115,7 +115,7 @@ function ArtworkBlock() {
             <motion.figure
                 whileHover={{ rotate: 0 }}
                 initial={{ rotate: -2 }}
-                className="w-[72%] sm:w-[78%] max-w-[340px] bg-white border-2 border-black p-3 shadow-[7px_7px_0_#000]"
+                className="w-[72%] sm:w-[78%] max-w-[379px] bg-none border-2 border-black p-3 shadow-[7px_7px_0_#000]"
             >
                 <div className="relative aspect-[4/5] bg-black/5 overflow-hidden">
                     {works.map((w, i) => (
@@ -131,10 +131,7 @@ function ArtworkBlock() {
                         />
                     ))}
                 </div>
-                <figcaption className="font-mono text-sm pt-3 flex justify-between">
-                    <span className="text-black">{current.title}</span>
-                    <span className="text-black/50">{current.year}</span>
-                </figcaption>
+               
             </motion.figure>
         </div>
     );
@@ -143,17 +140,8 @@ function ArtworkBlock() {
 function ToolsBlock() {
     return (
         <div className="p-6 md:p-8 flex flex-col">
-            <p className="font-mono text-sm text-black/50 mb-6">tools</p>
-            <ul className="font-mono text-base md:text-lg">
-                {tools.map((t) => (
-                    <li
-                        key={t}
-                        className="border-t text-black border-black last:border-b px-1 py-3 cursor-default hover:bg-black hover:text-white hover:px-3 transition-[padding,background-color,color] duration-150"
-                    >
-                        {t}
-                    </li>
-                ))}
-            </ul>
+            <p className="font-mono text-[16px] text-black/50 mb-6">randomness</p>
+            <img src="/perMode.png" alt="" />
         </div>
     );
 }

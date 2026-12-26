@@ -229,7 +229,7 @@ export function Projects() {
                     </div>
                 </div>
 
-                <ul className="order-first flex overflow-x-auto border-b-2 border-[#141414] lg:order-none lg:flex-col lg:overflow-visible lg:border-b-0 lg:border-l-2">
+<ul className="order-first flex overflow-x-auto border-b-2 border-[#141414] lg:order-none lg:flex-col lg:overflow-visible lg:border-b-0 lg:border-l-2 [&::-webkit-scrollbar]:h-[3px] [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar-thumb]:bg-[#F3933B] [@supports_not_selector(::-webkit-scrollbar)]:[scrollbar-width:thin] [@supports_not_selector(::-webkit-scrollbar)]:[scrollbar-color:#F3933B_transparent]">
                     {filtered.map((p, i) => (
                         <li key={p.title} className="shrink-0 border-r border-[#141414] lg:flex-1 lg:border-r-0 lg:border-b lg:last:border-b-0">
                             <button

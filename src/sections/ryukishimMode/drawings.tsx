@@ -14,11 +14,11 @@ type Drawing = {
 };
 
 const drawings: Drawing[] = [
-    { src: "/photos/art1.jfif", title: "Old man", year: "2026", medium: "sketch", note: "took three attempts", w: 1000, h: 1300 },
-    { src: "/photos/art2.jfif", title: "Window light", year: "2026", medium: "anime", w: 1400, h: 1000 },
-    { src: "/photos/art3.jfif", title: "Hands study", year: "2025", medium: "anime", w: 1000, h: 1000 },
+    { src: "/photos/art1.jfif", title: "Skeleton", year: "2025", medium: "sketch", note: "", w: 1000, h: 1300 },
+    { src: "/photos/art2.jfif", title: "Miyamoto Musashi", year: "2025", medium: "anime", w: 1400, h: 1000 },
+    { src: "/photos/art3.jfif", title: "Yoichi Isagi", year: "2025", medium: "anime", w: 1000, h: 1000 },
     { src: "/photos/art4.jfif", title: "First sketch of the book", year: "2025", medium: "anime", w: 1300, h: 1000 },
-    { src: "/photos/art5.jfif", title: "Self portrait", year: "2025", medium: "anime", note: "rarely satisfied, still not satisfied", w: 1000, h: 1250 },
+    { src: "/photos/art5.jfif", title: "Zenitsu Agatsuma", year: "2025", medium: "anime", w: 1000, h: 1250 },
     //{ src: "/photos/drawing-01.jpg", title: "First sketch", year: "2024", medium: "graphite", w: 1000, h: 1200 },
 ];
 
@@ -127,10 +127,10 @@ export function Drawings() {
                                 className="block w-full h-full object-cover"
                             />
                         </div>
-                        <div className="flex justify-between gap-3 border-t border-black px-2 py-2 font-mono text-xs text-black transition-colors duration-150 group-hover:bg-black group-hover:text-white">
+                        {/* <div className="flex justify-between gap-3 border-t border-black px-2 py-2 font-mono text-xs text-black transition-colors duration-150 group-hover:bg-black group-hover:text-white">
                             <span className="truncate">{d.no} · {d.title}</span>
                             <span className="shrink-0 opacity-60">{d.year}</span>
-                        </div>
+                        </div> */}
                     </button>
                 ))}
             </Reveal>
