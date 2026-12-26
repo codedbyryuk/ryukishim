@@ -6,10 +6,11 @@ type Mode = "personal" | "developer";
 
 const THEMES = {
     developer: {
-        bg: "#25234F",
-        fg: "#DDF5F2",
+        bg: "#F3933B",
+        fg: "#FCF6E8",
         title: "CODEDBYRYUK",
-        font: "font-PixelifySans",
+        style:"tracking-[2px] md:text-[clamp(4rem,15vw,15rem)] md:tracking-[18px]",
+        font: "font-Player2 tracking-[2px] md:text-[clamp(4rem,15vw,15rem)] md:tracking-[18px]",
         label: "booting",
         lines: [
             "$ switch --mode developer",

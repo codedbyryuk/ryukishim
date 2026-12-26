@@ -12,16 +12,17 @@ const LINKS = [
 ];
 
 const STACK = [
-    { group: "languages", items: ["TypeScript", "Python", "C#"] },
-    { group: "frontend", items: ["React", "Next.js", "Tailwind CSS", "Framer Motion"] },
+    { group: "languages", items: ["TypeScript", "Python", "C/C++","Java","Javascript","GO"] },
+    { group: "fromeworks", items: ["React", "Next.js", "React Native"] },
     { group: "backend", items: ["Node.js", "PostgreSQL"] },
-    { group: "tools", items: ["Git", "VS Code", "Linux"] },
+    { group: "tools", items: ["Git", "VS Code", "Linux","Cloudflare","Supabase","Firebase"] },
 ];
 
 const PROJECTS = [
-    { name: "portfolio", desc: "this site, two personalities, one codebase", href: "https://github.com/yourname/portfolio" },
-    { name: "game-prototype", desc: "a small game I keep rebuilding", href: "https://github.com/yourname/game-prototype" },
-    { name: "notes-cli", desc: "a tiny command line notebook", href: "https://github.com/yourname/notes-cli" },
+    { name: "portfolio", desc: "this site, two personalities, one codebase.", href: "https://github.com/codedbyryuk/ryukishim" },
+    { name: "Stash", desc: "A CLI tool to eliminate repetitive tasks.", href: "https://github.com/codedbyryuk/stash" },
+    { name: "PaperConfigs", desc: "A showcase of Paper Launcher setups and JSON configs shared by r/PaperLauncher.", href: "https://github.com/codedbyryuk/paperconfigs" },
+    {name:"Linetty",desc:"A TUI based messaging application.",href:"https://github.com/codedbyryuk/linetty"}
 ];
 
 const FORTUNES = [
@@ -138,7 +139,7 @@ export function Terminal() {
         rows(
             STACK.map((g) => (
                 <span>
-                    <span className="inline-block w-24 opacity-60">{g.group}</span>
+                    <span className="inline-block w-30 opacity-60">{g.group}</span>
                     {g.items.join(", ")}
                 </span>
             ))

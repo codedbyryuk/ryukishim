@@ -14,12 +14,12 @@ const obsessions = [
 
 export function About() {
     return (
-        <div className="w-full py-6 px-4 md:px-10 flex gap-6 md:gap-10 flex-col border-b-3 border-b-black h-full">
+        <div className="w-full py-6 px-4 md:px-10 flex gap-6 md:gap-16 flex-col border-b-3 border-b-black h-full">
             <Reveal>
-            <div>
-                <h3 className="text-[1.5rem] md:text-[2.4rem] font-Sans-DM text-black/90">Hello, I'm Fahim.</h3>
-                <h2 className="text-[1.9rem] leading-tight md:text-[3rem] font-Sans-DM font-bold text-black">Into programming, guitar, drawing, and pretty much anything I find interesting.</h2>
-                <h3 className="text-[1.5rem] md:text-[2.4rem] font-Sans-DM text-black/90">A bit of a perfectionist, always curious, and rarely satisfied with the first attempt.</h3>
+            <div className="flex flex-col gap-6">
+                <h3 className="text-[1.5rem] md:text-[2.1rem] font-Sans-DM text-black/90">Hello, I'm Fahim.</h3>
+                <h2 className="text-[1.9rem] leading-tight md:text-[3.3rem] font-Sans-DM font-bold text-black">Into programming, guitar, drawing, and pretty much anything I find interesting.</h2>
+                <h3 className="text-[1.5rem] md:text-[2.1rem] font-Sans-DM text-black/90">A bit of a perfectionist, always curious, and rarely satisfied with the first attempt.</h3>
             </div>
             </Reveal>
             <Reveal delay={0.3}>
@@ -36,7 +36,7 @@ export function About() {
                                     <span className="text-black/60 text-[1.2rem] md:text-[1.4rem] font-bold">{row.obsession}</span>
                                     <span className="text-black/60">{row.description}</span>
                                 </div>
-                                <Badge variant={row.level} className="shrink-0 whitespace-nowrap text-right text-black/90 text-[0.9rem]">{row.badge}</Badge>
+                                {/* <Badge variant={row.level} className="shrink-0 whitespace-nowrap text-right text-black/90 text-[0.9rem]">{row.badge}</Badge> */}
                             </li>
                         ))}
                     </ul>

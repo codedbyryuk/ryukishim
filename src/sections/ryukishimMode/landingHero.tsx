@@ -26,7 +26,7 @@ const currently = [
 ];
 
 
-const tools = ['Procreate', '2B pencil', 'Wacom tablet', 'Film camera', 'Headphones', 'Sketchbook'];
+const tools = ['Brustro Sketchbook', 'Brustro kuro pre', 'Wacom tablet', 'Film camera', 'Headphones', 'Sketchbook'];
 
 const REVEAL_RADIUS = 180;
 

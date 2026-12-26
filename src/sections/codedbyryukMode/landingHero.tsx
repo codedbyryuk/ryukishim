@@ -9,6 +9,9 @@ import {
     useReducedMotion,
 } from "framer-motion";
 import { RiseIn, Enter } from "@/components/reveal";
+import { SquareArrowUpRightExit } from "lucide-react";
+import { FaDev, FaInstagram, FaReddit, FaRedditAlien, FaTwitter } from "react-icons/fa";
+import { FaX, FaXTwitter } from "react-icons/fa6";
 
 
 const works = [
@@ -83,8 +86,15 @@ function Star() {
 
 function Scribble() {
     return (
-        <svg viewBox="0 0 100 80" {...svgProps}>
-            <path d="M18 46 C10 22 44 8 66 16 C92 26 90 58 60 68 C32 76 8 62 14 36 C18 22 46 12 62 18" />
+        <svg viewBox="0 0 100 100" {...svgProps}>
+            <path
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="3"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M50 5C25.1 5 5 25.1 5 50c0 19.9 12.9 36.8 30.8 42.8 2.3.4 3.1-1 3.1-2.2v-8.4c-12.5 2.7-15.1-5.3-15.1-5.3-2.1-5.2-5-6.6-5-6.6-4.1-2.8.3-2.7.3-2.7 4.6.3 7 4.7 7 4.7 4.1 7 10.8 5 13.4 3.8.4-2.9 1.6-5 2.9-6.2-10-1.1-20.5-5-20.5-22.2 0-4.9 1.8-8.9 4.7-12.1-.5-1.1-2-5.7.4-11.9 0 0 3.8-1.2 12.4 4.6a43 43 0 0 1 22.6 0c8.6-5.8 12.4-4.6 12.4-4.6 2.4 6.2.9 10.8.4 11.9 2.9 3.2 4.7 7.2 4.7 12.1 0 17.3-10.5 21.1-20.6 22.2 1.6 1.4 3.1 4.1 3.1 8.3v12.3c0 1.2.8 2.6 3.1 2.2C82.1 86.8 95 69.9 95 50 95 25.1 74.9 5 50 5Z"
+            />
         </svg>
     );
 }
@@ -106,9 +116,9 @@ function CurrentlyBlock() {
                 {currently.map((row) => (
                     <li
                         key={row.label}
-                        className="flex justify-between gap-6 border-t border-[#141414] py-4 last:border-b"
+                        className="flex justify-between gap-6 border-t border-[#141414]/30 py-4 last:border-b"
                     >
-                        <span className="text-[#141414]/50">{row.label}</span>
+                        <span className="text-[#141414]/70">{row.label}</span>
                         <span className="text-right text-[#141414]">{row.value}</span>
                     </li>
                 ))}
@@ -146,17 +156,29 @@ function CodeBlock() {
 function ToolsBlock() {
     return (
         <div className="p-6 md:p-8 flex flex-col">
-            <p className="font-mono text-sm text-[#141414]/50 mb-6">tech stack</p>
-            <ul className="font-mono text-base md:text-lg">
-                {tools.map((t) => (
-                    <li
-                        key={t}
-                        className="border-t text-[#141414] border-[#141414] last:border-b px-1 py-3 cursor-default hover:bg-[#141414] hover:text-[#DDF5F2] hover:px-3 transition-[padding,background-color,color] duration-150"
-                    >
-                        {t}
-                    </li>
-                ))}
-            </ul>
+            <p className="font-mono text-[16px] text-[#141414]/50 mb-6">Open-Source Corner</p>
+            <div className="flex flex-col h-full">
+                <div>
+                <div className="border-t flex flex-col gap-3 border-[#141414]/30 py-4 border-b">
+                    <span className="text-[#141414] flex items-center justify-between text-[1.4rem] font-mono font-bold">CodeItThru  <SquareArrowUpRightExit size={16}/> </span>
+                    <p className="text-[#141414]/70">An open-source collective. Built around learning and creating together.</p>
+                </div>
+                <div className=" flex flex-col gap-3 border-[#141414]/30 py-4 border-b">
+                    <span className="text-[#141414] flex items-center justify-between text-[1.4rem] font-mono font-bold">Github Profile <SquareArrowUpRightExit size={16}/> </span>
+                    <p className="text-[#141414]/70">Where I develop, document, and share my work.</p>
+                </div>
+                </div>
+                <div className="mt-auto flex flex-col gap-5 border-[#141414]/30 py-4 ">
+                    <span className="text-[#141414] flex items-center justify-between text-[1.4rem] font-mono font-bold">Elsewhere</span>
+                    <div className="flex flex row justify-center gap-18">
+                        <FaInstagram className="hover:-translate-y-1 hover:text-[#F3933B]" color="#141414" size={32}/>
+                        <FaRedditAlien color="#141414" size={32}/>
+                        <FaXTwitter color="#141414" size={32}/>
+                        <FaDev color="#141414" size={32}/>
+                        
+                    </div>
+                </div>
+            </div>
         </div>
     );
 }

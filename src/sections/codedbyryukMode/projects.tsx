@@ -30,7 +30,7 @@ const projects: Project[] = [
     {
         title: "PaperConfigs",
         year: "2026",
-        type: "Web",
+        type: "web",
         stack: ["NextJs", "supabse","upstash"],
         description: "A showcase of Paper Launcher setups and JSON configs shared by r/PaperLauncher.",
         role: "solo",
