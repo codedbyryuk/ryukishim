@@ -51,11 +51,11 @@ export function Contact() {
     };
 
     return (
-        <section id="contact" className="w-full py-6 px-4 md:px-10 flex flex-col gap-8">
+        <section id="contact" className="w-full py-6 px-4 md:px-10 flex flex-col gap-6">
             <div>
                 <Reveal>
                     <h2 className="text-[3rem] font-PixelifySans font-bold text-[#F3933B]">Say hi.</h2>
-                    <h3 className="text-[1.6rem] font-Sans-DM text-[#141414]/80">
+                    <h3 className=" text-[1rem] sm:text-[1.6rem] font-Sans-DM text-[#141414]/80">
                         Got a bug, a project, or an idea? Let’s build it.
                     </h3>
                 </Reveal>
@@ -66,7 +66,7 @@ export function Contact() {
                         type="button"
                         onClick={copy}
                         aria-label={`Copy email address ${EMAIL}`}
-                        className="group w-full border-2 border-[#141414] px-4 py-6 md:px-8 md:py-10 text-left cursor-pointer text-[#F3933B] transition-colors duration-150 hover:bg-[#F3933B] hover:text-white focus-visible:bg-[#141414] focus-visible:text-white outline-none"
+                        className="group w-full border-2 border-[#141414] px-3 py-6 md:px-8 md:py-10 text-left cursor-pointer text-[#F3933B] transition-colors duration-150 hover:bg-[#F3933B] hover:text-white focus-visible:bg-[#141414] focus-visible:text-white outline-none"
                     >
                         <span className="grid font-RasterForge text-[clamp(1.1rem,4.6vw,2.5rem)] md:text-[clamp(1.5rem,6.2vw,6rem)] leading-none break-all">
                             <span

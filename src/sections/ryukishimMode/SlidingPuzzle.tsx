@@ -87,7 +87,7 @@ export function SlidingPuzzle({ image = "/photos/art1.jfif" }: { image?: string 
         <div className="flex flex-col">
             <h3 className="text-[1.4rem] font-Sans-DM text-black/50 uppercase mb-4">A puzzle for you</h3>
 
-            <div className="w-full max-w-[390px] mx-auto flex flex-col gap-4">
+            <div className="w-full max-w-[420px] mx-auto flex flex-col gap-4">
                 <div
                     tabIndex={0}
                     onKeyDown={onKeyDown}

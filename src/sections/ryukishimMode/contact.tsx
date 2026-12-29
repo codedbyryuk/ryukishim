@@ -55,7 +55,7 @@ export function Contact() {
             <div>
                 <Reveal>
                 <h2 className="text-[3rem] font-Sans-DM font-bold text-black">Say hi.</h2>
-                <h3 className="text-[1.6rem] font-Sans-DM text-black/80">
+                <h3 className="text-[1rem] sm:text-[1.6rem] font-Sans-DM text-black/80">
                     Got an idea, a drawing, or a song I should hear? I'd like to know.
                 </h3>
                 </Reveal>
@@ -115,12 +115,12 @@ export function Contact() {
             <footer className="flex flex-col gap-6 border-t-2 border-black pt-6 md:flex-row md:items-end md:justify-between">
                 <div className="flex flex-col gap-3">
                     
-                    <p className="font-mono text-[16px] sm:text-[16px] text-black/60">
+                    <p className="font-mono text-sm sm:text-[16px] text-black/60">
                         © <span suppressHydrationWarning>2026</span> Fahim Akhtar.  Built from scratch, no template.
                     </p>
                 </div>
 
-                <div className="flex flex-col gap-2 font-mono text-[16px] text-black md:items-end">
+                <div className="flex flex-col gap-2 font-mono text-sm sm:text-[16px] text-black md:items-end">
                     <span suppressHydrationWarning>
                         {LOCATION.label}, {time || "--:--"}
                     </span>

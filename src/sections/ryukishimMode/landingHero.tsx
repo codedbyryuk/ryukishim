@@ -192,7 +192,7 @@ export function LandingHero() {
                     <RiseIn>
                         <h1
                             aria-label="RYUKISHIM"
-                            className="font-Futura-EB text-[clamp(2.25rem,14vw,6rem)] md:text-[clamp(4rem,15vw,15rem)] text-center text-black leading-none"
+                            className="font-Futura-EB text-[clamp(3.2rem,7.5vw,4rem)] md:text-[clamp(4rem,15vw,15rem)] text-center text-black leading-none"
                         >
                             <motion.span
                                 ref={ref}
@@ -222,7 +222,7 @@ export function LandingHero() {
                         </h1>
                     </RiseIn>
                     <Enter delay={0.4}>
-                        <p className="text-black font-mono text-[1.1rem] md:text-[1.4rem] text-center px-4">- A notebook of things I make and love -</p>
+                        <p className="text-black font-mono text-xs  md:text-[1.4rem] text-center px-4">- A notebook of things I make and love -</p>
                     </Enter>
                 </div>
 

@@ -85,7 +85,7 @@ export function Music() {
                 <Reveal>
                     <h2 className="text-[3rem] font-Sans-DM font-bold text-black">Music</h2>
                 </Reveal>
-                <h3 className="text-[1.6rem] font-Sans-DM text-black/80">
+                <h3 className="text-[1rem] sm:text-[1.6rem] font-Sans-DM text-black/80">
                     What I'm listening to, what I'm learning, and what I can't stop recommending.
                 </h3>
             </div>

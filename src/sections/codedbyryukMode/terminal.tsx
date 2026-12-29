@@ -8,26 +8,28 @@ const GITHUB_USERNAME = "codedbyryuk";
 const LINKS = [
     { label: "github", href: `https://github.com/${GITHUB_USERNAME}` },
     { label: "instagram", href: "https://instagram.com/codedbyryuk" },
-    { label: "linkedin", href: "https://linkedin.com/in/yourname" },
+    { label: "DEV", href: "https://dev.to/codedbyryuk" },
+    { label: "X/Twitter", href: "https://x.com/codedbyryuk" },
+    { label: "Reddit", href: "https://reddit.com/u/RyukUsesArchBtw" },
 ];
 
 const STACK = [
-    { group: "languages", items: ["TypeScript", "Python", "C/C++","Java","Javascript","GO"] },
-    { group: "fromeworks", items: ["React", "Next.js", "React Native"] },
+    { group: "languages", items: ["TypeScript", "Python", "C/C++", "Java", "JavaScript", "Go","Rust"] },
+    { group: "frameworks", items: ["React", "Next.js", "React Native","Tauri"] },
     { group: "backend", items: ["Node.js", "PostgreSQL"] },
-    { group: "tools", items: ["Git", "VS Code", "Linux","Cloudflare","Supabase","Firebase"] },
+    { group: "tools", items: ["Git", "VS Code", "Linux", "Cloudflare", "Supabase", "Firebase"] },
 ];
 
 const PROJECTS = [
     { name: "portfolio", desc: "this site, two personalities, one codebase.", href: "https://github.com/codedbyryuk/ryukishim" },
     { name: "Stash", desc: "A CLI tool to eliminate repetitive tasks.", href: "https://github.com/codedbyryuk/stash" },
     { name: "PaperConfigs", desc: "A showcase of Paper Launcher setups and JSON configs shared by r/PaperLauncher.", href: "https://github.com/codedbyryuk/paperconfigs" },
-    {name:"Linetty",desc:"A TUI based messaging application.",href:"https://github.com/codedbyryuk/linetty"}
+    { name: "Linetty", desc: "A TUI based messaging application.", href: "https://github.com/codedbyryuk/linetty" },
 ];
 
 const FORTUNES = [
     "It works on my machine.",
-    "Ther just an undocumented feature with bad PR.",
+    "They're just undocumented features with bad PR.",
     "I'll just rewrite it. It'll be quick. (famous last words)",
     "Real programmers count from zero.",
 ];
@@ -38,6 +40,7 @@ const COMMANDS = [
     "pwd", "coffee", "sudo", "exit",
 ];
 const FILE_NAMES = ["about.md", "stack.txt", "projects.md", "contact.txt"];
+const QUICK = ["help", "about", "stack", "projects", "repos", "contact", "neofetch", "clear"];
 
 const PROMPT = `visitor@${ME.handle}:~$`;
 
@@ -54,6 +57,25 @@ function formatUptime(ms: number) {
     return `${m}m ${s % 60}s`;
 }
 
+function Prompt() {
+    return (
+        <span className="shrink-0 opacity-60">
+            <span className="sm:hidden">~$</span>
+            <span className="hidden sm:inline">{PROMPT}</span>
+        </span>
+    );
+}
+
+// label above value on phones, side by side on larger screens
+function Row({ label, children }: { label: React.ReactNode; children: React.ReactNode }) {
+    return (
+        <div className="mb-2 sm:mb-0 sm:flex">
+            <span className="block shrink-0 opacity-60 sm:w-36">{label}</span>
+            <span className="min-w-0 break-words">{children}</span>
+        </div>
+    );
+}
+
 export function Terminal() {
     const [lines, setLines] = useState<Line[]>([]);
     const [value, setValue] = useState("");
@@ -67,7 +89,6 @@ export function Terminal() {
     const runRef = useRef<(c: string) => void>(() => {});
 
     const nextId = () => ++idRef.current;
-    const addOut = (node: React.ReactNode) => setLines((l) => [...l, { id: nextId(), kind: "out", node }]);
 
     useEffect(() => {
         startRef.current = Date.now();
@@ -78,9 +99,9 @@ export function Terminal() {
                 node: (
                     <div>
                         <p>
-                            {ME.handle}-terminal v1.0 <span className="opacity-60">· type a command below</span>
+                            {ME.handle}-terminal v1.0 <span className="opacity-60">· tap or type a command</span>
                         </p>
-                        <p className="mt-1 opacity-80">
+                        <p className="mt-1 flex flex-wrap gap-x-3 opacity-80">
                             try {cmd("help")} {cmd("neofetch")} {cmd("projects")} {cmd("repos")}
                         </p>
                     </div>
@@ -99,7 +120,10 @@ export function Terminal() {
             <button
                 key={c}
                 type="button"
-                onClick={() => runRef.current(c)}
+                onClick={(e) => {
+                    e.stopPropagation();
+                    runRef.current(c);
+                }}
                 className="cursor-pointer underline underline-offset-4 hover:bg-[#F3933B] hover:text-[#141414]"
             >
                 {label ?? c}
@@ -113,7 +137,7 @@ export function Terminal() {
                 href={href}
                 target={href.startsWith("http") ? "_blank" : undefined}
                 rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className="underline underline-offset-4 hover:bg-[#F3933B] hover:text-[#141414]"
+                className="break-all underline underline-offset-4 hover:bg-[#F3933B] hover:text-[#141414]"
             >
                 {label}
             </a>
@@ -136,36 +160,21 @@ export function Terminal() {
         ]);
 
     const stackOut = () =>
-        rows(
-            STACK.map((g) => (
-                <span>
-                    <span className="inline-block w-30 opacity-60">{g.group}</span>
-                    {g.items.join(", ")}
-                </span>
-            ))
-        );
+        rows(STACK.map((g) => <Row label={g.group}>{g.items.join(", ")}</Row>));
 
     const projectsOut = () =>
         rows(
             PROJECTS.map((p) => (
-                <span>
+                <div className="mb-2 sm:mb-0">
                     {link(p.href, p.name)} <span className="opacity-60">— {p.desc}</span>
-                </span>
+                </div>
             ))
         );
 
     const contactOut = () =>
         rows([
-            <span>
-                <span className="inline-block w-24 opacity-60">email</span>
-                {link(`mailto:${EMAIL}`, EMAIL)}
-            </span>,
-            ...LINKS.map((l) => (
-                <span>
-                    <span className="inline-block w-24 opacity-60">{l.label}</span>
-                    {link(l.href, l.href.replace("https://", ""))}
-                </span>
-            )),
+            <Row label="email">{link(`mailto:${EMAIL}`, EMAIL)}</Row>,
+            ...LINKS.map((l) => <Row label={l.label}>{link(l.href, l.href.replace("https://", ""))}</Row>),
         ]);
 
     const files: Record<string, () => React.ReactNode> = {
@@ -193,13 +202,13 @@ export function Terminal() {
             <div>
                 {rows(
                     items.map(([c, d]) => (
-                        <span>
-                            <span className="inline-block w-24">{cmd(c)}</span>
+                        <div className="flex">
+                            <span className="w-28 shrink-0">{cmd(c)}</span>
                             <span className="opacity-60">{d}</span>
-                        </span>
+                        </div>
                     ))
                 )}
-                <p className="mt-2 opacity-60">tab completes, ↑ ↓ browse history, ctrl+L clears. a few are hidden.</p>
+                <p className="mt-2 hidden opacity-60 sm:block">tab completes, ↑ ↓ browse history, ctrl+L clears. a few are hidden.</p>
             </div>
         );
     };
@@ -272,26 +281,18 @@ export function Terminal() {
                 return rows([
                     <span className="font-bold">visitor@{ME.handle}</span>,
                     "---------------",
-                    <span>
-                        <span className="inline-block w-20 opacity-60">role</span>
-                        {ME.role}
-                    </span>,
-                    <span>
-                        <span className="inline-block w-20 opacity-60">OS</span>
-                        Arch Linux
-                    </span>,
-                    <span>
-                        <span className="inline-block w-20 opacity-60">editor</span>
-                        VS Code
-                    </span>,
-                    <span>
-                        <span className="inline-block w-20 opacity-60">uptime</span>
-                        {formatUptime(Date.now() - startRef.current)}
-                    </span>,
-                    <span>
-                        <span className="inline-block w-20 opacity-60">theme</span>
-                        #F3933B on #FCF6E8
-                    </span>,
+                    ...[
+                        ["role", ME.role],
+                        ["OS", "Arch Linux"],
+                        ["editor", "VS Code"],
+                        ["uptime", formatUptime(Date.now() - startRef.current)],
+                        ["theme", "#F3933B on #FCF6E8"],
+                    ].map(([k, v]) => (
+                        <div className="flex">
+                            <span className="w-20 shrink-0 opacity-60">{k}</span>
+                            <span>{v}</span>
+                        </div>
+                    )),
                 ]);
             case "uptime":
                 return `you've been here for ${formatUptime(Date.now() - startRef.current)}.`;
@@ -420,14 +421,12 @@ export function Terminal() {
     };
 
     return (
-        <div className="flex flex-col">
-            {/* <h3 className="text-[1.4rem] font-Sans-DM text-[#141414]/50 uppercase mb-4">terminal</h3> */}
-
+        <div className="flex w-full flex-col">
             <div
                 onClick={() => inputRef.current?.focus({ preventScroll: true })}
-                className="flex h-[400px] sm:h-[490px] flex-col border-2 border-[#141414] bg-[#141414]  font-mono text-[16px] sm:text-[18px] text-[#F3933B]"
+                className="flex h-[75svh] min-h-[450px] sm:h-[490px] sm:min-h-[660px] flex-col sm:border-2 border-[#141414] bg-[#141414] font-mono text-[16px] sm:text-[18px] text-[#F3933B]"
             >
-                <div className="flex items-center gap-3  px-3 py-2 text-[16px]">
+                <div className="flex items-center gap-3 px-3 py-2 text-[16px]">
                     <span className="flex gap-1.5" aria-hidden>
                         <span className="size-2.5 border border-[#F3933B]" />
                         <span className="size-2.5 border border-[#F3933B]" />
@@ -440,7 +439,7 @@ export function Terminal() {
                     {lines.map((l) =>
                         l.kind === "cmd" ? (
                             <div key={l.id} className="flex gap-2">
-                                <span className="shrink-0 opacity-60">{PROMPT}</span>
+                                <Prompt />
                                 <span className="min-w-0 break-words text-white">{l.text}</span>
                             </div>
                         ) : (
@@ -451,7 +450,7 @@ export function Terminal() {
                     )}
 
                     <label className="mt-1 flex items-center gap-2">
-                        <span className="shrink-0 opacity-60">{PROMPT}</span>
+                        <Prompt />
                         <input
                             ref={inputRef}
                             value={value}
@@ -465,6 +464,23 @@ export function Terminal() {
                             className="min-w-0 flex-1 bg-transparent text-base md:text-[18px] text-white caret-[#F3933B] outline-none"
                         />
                     </label>
+                </div>
+
+                {/* tap commands, phones only */}
+                <div className="grid grid-cols-4 gap-px border-t border-[#F3933B] bg-[#F3933B]/40 sm:hidden">
+                    {QUICK.map((c) => (
+                        <button
+                            key={c}
+                            type="button"
+                            onClick={(e) => {
+                                e.stopPropagation(); // keeps the keyboard closed
+                                run(c);
+                            }}
+                            className="bg-[#141414] py-3 text-[14px] active:bg-[#F3933B] active:text-[#141414]"
+                        >
+                            {c}
+                        </button>
+                    ))}
                 </div>
             </div>
         </div>

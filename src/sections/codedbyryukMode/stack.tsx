@@ -13,6 +13,7 @@ const stack: { group: string; items: { name: string; level: Level }[] }[] = [
             { name: "Python", level: "comfortable" },
             { name: "C/C++", level: "comfortable" },
             { name: "GO", level: "learning" },
+            { name: "Rust", level: "learning" },
         ],
     },
     {
@@ -37,7 +38,8 @@ const stack: { group: string; items: { name: string; level: Level }[] }[] = [
         items: [
             { name: "Git", level: "daily" },
             { name: "VS Code", level: "daily" },
-            { name: "Linux", level: "comfortable" },
+            { name: "Linux", level: "daily" },
+            { name: "Tauri", level: "learning" },
             { name: "Docker", level: "learning" },
         ],
     },
@@ -52,7 +54,7 @@ const offers = [
         title: "Web apps",
         description: "Fast, polished interfaces with auth, databases and realtime where it's needed.",
         stack: ["Next.js", "React", "Tailwind", "Firebase"],
-        example: "Grydle, FireSideTalks",
+        example: "Grydle, FireSideTalks, PaperConfigs",
     },
     {
         title: "Games & realtime",
@@ -201,7 +203,7 @@ export function Stack() {
                             })}
                         </ul>
 
-                        <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5 font-mono text-[18px] text-[#141414]">
+                        <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-5 font-mono text-[14px] text-[#141414]">
                             <span className="flex items-center gap-2">
                                 <span aria-hidden className="size-2 bg-[#141414]" />
                                 {AVAILABILITY}

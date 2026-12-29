@@ -82,7 +82,7 @@ const projects: Project[] = [
 ];
 
 const btn =
-    "border border-[#141414] px-3 py-1 font-mono text-[18px] text-[#141414] cursor-pointer select-none transition-colors duration-150 hover:bg-[#F3933B] hover:text-[#DDF5F2]";
+    "border border-[#141414] px-3 py-1 font-mono text-sm sm:text-[18px] text-[#141414] cursor-pointer select-none transition-colors duration-150 hover:bg-[#F3933B] hover:text-[#DDF5F2]";
 
 const numbered = projects.map((p, i) => ({
     ...p,
@@ -118,8 +118,8 @@ function Shot({ project, large = false }: { project: Entry; large?: boolean }) {
             onError={() => setFailed(true)}
             className={
                 large
-                    ? "block w-full h-auto max-h-[62dvh] md:max-h-[80dvh] object-contain bg-[#F3933B] select-none"
-                    : "block aspect-[16/10] w-full object-contain object-top bg-[#F3933B]"
+                    ? "block w-full  max-h-[62dvh] md:max-h-[80dvh] object-contain bg-[#F3933B] select-none"
+                    : "block aspect-[16/10] h-[74vh] w-full object-contain object-top bg-[#F3933B]"
             }
         />
     );
@@ -199,19 +199,19 @@ export function Projects() {
                             {t}
                         </button>
                     ))}
-                    <button type="button" onClick={openRandom} className="ml-auto cursor-pointer underline-offset-8 hover:underline">
+                    {/* <button type="button" onClick={openRandom} className="ml-auto cursor-pointer underline-offset-8 hover:underline">
                         random project
-                    </button>
+                    </button> */}
                 </div>
             </div>
 
-            <Reveal className="grid border-2 border-[#141414] shadow-[7px_7px_0_#141414] lg:grid-cols-[1fr_22rem]">
+            <Reveal className="-mx-4 grid border-y-2 border-[#141414] sm:mx-0 sm:border-2 sm:shadow-[7px_7px_0_#141414] lg:grid-cols-[1fr_22rem]">
                 <div className="flex min-w-0 flex-col">
                     <button
                         type="button"
                         onClick={() => setOpen(selected)}
                         aria-label={`open ${picked.title}`}
-                        className="group relative block w-full cursor-pointer border-b-2 border-[#141414]"
+                        className="group relative text-[15px] block w-full cursor-pointer border-b-2 border-[#141414]"
                     >
                         <Shot key={picked.title} project={picked} />
                         <span className="absolute bottom-3 right-3 bg-[#F3933B] px-3 py-1 font-mono text-[18px] text-[#DDF5F2] group-hover:underline">
@@ -236,9 +236,9 @@ export function Projects() {
                                 type="button"
                                 aria-pressed={p.title === picked.title}
                                 onClick={() => setSelected(i)}
-                                className={`flex h-full w-full items-center justify-between gap-4 px-4 py-3 text-left cursor-pointer transition-colors duration-150 ${p.title === picked.title ? "bg-[#F3933B] text-[#DDF5F2]" : "text-[#F3933B] hover:bg-[#F3933B]/10"}`}
+                                className={`flex h-full w-full items-center justify-between gap-4 px-2 py-1 sm:px-4 sm:py-3 text-left cursor-pointer transition-colors duration-150 ${p.title === picked.title ? "bg-[#F3933B] text-[#DDF5F2]" : "text-[#F3933B] hover:bg-[#F3933B]/10"}`}
                             >
-                                <span className="whitespace-nowrap font-PixelifySans text-2xl font-bold">{p.title}</span>
+                                <span className="whitespace-nowrap font-PixelifySans text-base lg:text-2xl font-bold">{p.title}</span>
                                 <span className="hidden font-mono text-[16px] opacity-60 lg:block">{p.year}</span>
                             </button>
                         </li>

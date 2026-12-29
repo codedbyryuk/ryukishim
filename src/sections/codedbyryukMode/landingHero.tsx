@@ -24,9 +24,9 @@ const works = [
 
 
 const currently = [
-    { label: 'building', value: 'Grydle' },
-    { label: 'debugging', value: 'shit ton of things' },
-    { label: 'learning', value: 'Golang' },
+    { label: 'building', value: 'Linetty' },
+    { label: 'Trying', value: 'Tauri' },
+    { label: 'learning', value: 'Rust' },
 ];
 
 const shots = [
@@ -132,7 +132,7 @@ function Pin() {
 function CurrentlyBlock() {
     return (
         <div className="p-6 md:p-8 flex flex-col">
-            <p className="font-mono text-sm text-[#141414]/50 mb-6">currently</p>
+            <p className="font-mono text-sm sm:text-[16px] text-[#141414]/50 mb-6">currently</p>
             <ul className="font-mono text-base md:text-lg">
                 {currently.map((row) => (
                     <li
@@ -176,39 +176,35 @@ function CodeBlock() {
 
 function ToolsBlock() {
     return (
-        <div className="p-6 md:p-8 flex flex-col">
-            <p className="font-mono text-[16px] text-[#141414]/50 mb-6">Open-Source Corner</p>
+        <div className="px-4 py-6 md:p-8 flex flex-col">
+            <p className="font-mono text-sm md:text-[16px] text-[#141414]/50 mb-3 md:mb-6">Open-Source Corner</p>
             <div className="flex flex-col h-full">
-                <div>
-                    <div className="border-t flex flex-col gap-3 border-[#141414]/30 py-4 border-b">
-                        <a href="http://github.com/codeitthru" target="_blank" rel="noopener noreferrer">
-                            <span className="text-[#141414] flex items-center justify-between text-[1.4rem] font-mono hover:text-[#F3933B] hover:cursor-pointer font-bold">CodeItThru  <SquareArrowUpRightExit size={16} /> </span>
-                        </a>
-                        <p className="text-[#141414]/70">An open-source collective. Built around learning and creating together.</p>
-                    </div>
-                    <div className=" flex flex-col gap-3 border-[#141414]/30 py-4 border-b">
-                        <a href="https://github.com/codedbyryuk" target="_blank">
-                            <span className="text-[#141414] flex items-center justify-between text-[1.4rem] font-mono hover:text-[#F3933B] hover:cursor-pointer font-bold">GitHub Profile <SquareArrowUpRightExit size={16} /> </span>
-                        </a>
-                        <p className="text-[#141414]/70">Where I develop, document, and share my work.</p>
-                    </div>
+                <div className="border-t border-[#141414]/30">
+                    <a href="https://github.com/codeitthru" target="_blank" rel="noopener noreferrer" className="group flex flex-col gap-1.5 md:gap-3 py-4 border-b border-[#141414]/30 active:bg-[#F3933B]/10">
+                        <span className="text-[#141414] flex items-center justify-between gap-3 text-lg md:text-[1.4rem] font-mono font-bold group-hover:text-[#F3933B]">CodeItThru <SquareArrowUpRightExit size={16} className="shrink-0" /></span>
+                        <span className="text-sm md:text-base text-[#141414]/70">An open-source collective. Built around learning and creating together.</span>
+                    </a>
+                    <a href="https://github.com/codedbyryuk" target="_blank" rel="noopener noreferrer" className="group flex flex-col gap-1.5 md:gap-3 py-4 border-b border-[#141414]/30 active:bg-[#F3933B]/10">
+                        <span className="text-[#141414] flex items-center justify-between gap-3 text-lg md:text-[1.4rem] font-mono font-bold group-hover:text-[#F3933B]">GitHub Profile <SquareArrowUpRightExit size={16} className="shrink-0" /></span>
+                        <span className="text-sm md:text-base text-[#141414]/70">Where I develop, document, and share my work.</span>
+                    </a>
                 </div>
-                <div className="mt-auto flex flex-col gap-5 border-[#141414]/30 py-4 ">
-                    <span className="text-[#141414] flex items-center justify-between text-[1.4rem] font-mono font-bold">Elsewhere</span>
-                    <div className="flex flex row justify-between ">
-                        <a href="https://instagram.com/codedbyryuk" target="_blank">
-                            <FaInstagram className="hover:-translate-y-1 hover:text-[#F3933B] text-[#141414] hover:cursor-pointer" size={34} />
-                        </a>
-                        <a href="https://reddit.com/u/RyukUsesArchBtw" target="_blank">
-                            <FaRedditAlien className="hover:-translate-y-1 hover:text-[#F3933B] text-[#141414] hover:cursor-pointer" size={34} />
-                        </a>
-                        <a href="https://x.com/codedbyryuk" target="_blank">
-                            <FaXTwitter className="hover:-translate-y-1 hover:text-[#F3933B] text-[#141414] hover:cursor-pointer" size={34} />
-                        </a>
-                        <a href="https://dev.to/codedbyryuk" target="_blank">
-                            <FaDev className="hover:-translate-y-1 hover:text-[#F3933B] text-[#141414] hover:cursor-pointer" size={34} />
-                        </a>
 
+                <div className="mt-6 md:mt-auto md:pt-6">
+                    <p className="mb-3 text-[#141414] text-lg md:text-[1.4rem] font-mono font-bold">Elsewhere</p>
+                    <div className="grid grid-cols-4 border border-[#141414]/30 divide-x divide-[#141414]/30">
+                        <a href="https://instagram.com/codedbyryuk" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="flex justify-center py-4 text-[#141414] hover:text-[#F3933B]">
+                            <FaInstagram className="size-6 md:size-8" />
+                        </a>
+                        <a href="https://reddit.com/u/RyukUsesArchBtw" target="_blank" rel="noopener noreferrer" aria-label="Reddit" className="flex justify-center py-4 text-[#141414] hover:text-[#F3933B]">
+                            <FaRedditAlien className="size-6 md:size-8" />
+                        </a>
+                        <a href="https://x.com/codedbyryuk" target="_blank" rel="noopener noreferrer" aria-label="X" className="flex justify-center py-4 text-[#141414] hover:text-[#F3933B]">
+                            <FaXTwitter className="size-6 md:size-8" />
+                        </a>
+                        <a href="https://dev.to/codedbyryuk" target="_blank" rel="noopener noreferrer" aria-label="DEV" className="flex justify-center py-4 text-[#141414] hover:text-[#F3933B]">
+                            <FaDev className="size-6 md:size-8" />
+                        </a>
                     </div>
                 </div>
             </div>
@@ -262,7 +258,7 @@ export function LandingHero() {
                     <RiseIn>
                         <h1
                             aria-label="CODEDBYRYUK"
-                            className="font-Player2 text-[clamp(2.8rem,7.5vw,4rem)] tracking-[2px] md:text-[clamp(4rem,15vw,15rem)] md:tracking-[18px] text-center text-[#F3933B] leading-none"
+                            className="font-Player2 text-[clamp(3.2rem,7.5vw,4rem)] tracking-[2px] md:text-[clamp(4rem,10vw,15rem)] md:tracking-[18px] text-center text-[#F3933B] leading-none"
                         >
                             <motion.span
                                 ref={ref}
@@ -292,7 +288,7 @@ export function LandingHero() {
                         </h1>
                     </RiseIn>
                     <Enter delay={0.4}>
-                        <p className="text-[#141414] font-mono text-[1.1rem] md:text-[1.4rem] text-center px-4">- Things I build, break, and fix -</p>
+                        <p className="text-[#141414] font-mono text-xs md:text-[1.4rem] text-center px-4">- Things I build, break, and fix -</p>
                     </Enter>
                 </div>
 
