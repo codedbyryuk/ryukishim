@@ -119,7 +119,7 @@ function Shot({ project, large = false }: { project: Entry; large?: boolean }) {
             className={
                 large
                     ? "block w-full  max-h-[62dvh] md:max-h-[80dvh] object-contain bg-[#F3933B] select-none"
-                    : "block aspect-[16/10] h-[74vh] w-full object-contain object-top bg-[#F3933B]"
+                    : "block aspect-[16/10] sm:h-[74vh] w-full object-contain object-top bg-[#F3933B]"
             }
         />
     );
