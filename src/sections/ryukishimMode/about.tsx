@@ -26,7 +26,7 @@ export function About() {
                         </div>
 
                         {/* obsessions */}
-                        <h3 className="border-t border-black px-4 py-3 md:px-10 font-Sans-DM text-[14px] uppercase text-black/50">
+                        <h3 className="border-t border-black px-4 py-3 md:px-10 md:text-[16px] font-bold font-Sans-DM text-[14px] uppercase text-black/50">
                             current obsessions
                         </h3>
                         <ul className="grid sm:grid-cols-2">

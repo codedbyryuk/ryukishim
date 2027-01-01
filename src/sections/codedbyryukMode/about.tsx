@@ -26,8 +26,8 @@ export function About() {
                         </div>
 
                         {/* obsessions */}
-                        <h3 className="border-t border-[#141414] px-4 py-3 text-[14px] md:px-10 font-Sans-DM text-lg uppercase text-[#141414]/50">
-                            current obsessions
+                        <h3 className="border-t border-[#141414] px-4 py-3 text-[14px] md:text-[16px] font-bold md:px-10 font-Sans-DM text-lg uppercase text-[#141414]/50">
+                            working on
                         </h3>
                         <ul className="grid sm:grid-cols-2">
                             {obsessions.map((o) => (

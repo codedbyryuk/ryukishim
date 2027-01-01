@@ -12,7 +12,7 @@ type Mode = "personal" | "developer";
 const HONOR_REDUCED_MOTION = true;
 
 export default function Home() {
-  const [mode, setMode] = useState<Mode>("personal");
+  const [mode, setMode] = useState<Mode>("developer");
   const [target, setTarget] = useState<Mode | null>(null);
   const systemReduce = useReducedMotion();
   const reduced = HONOR_REDUCED_MOTION && !!systemReduce;
