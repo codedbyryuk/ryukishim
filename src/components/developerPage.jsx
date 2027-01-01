@@ -19,11 +19,11 @@ export function Codedbyryuk() {
                         <Heading heading="01 - A little about me " />
                     </section>
                     <About />
-                    <Heading heading="02 - Projects i have built"/>
+                    <Heading heading="02 - Selected work"/>
                     <Projects/>
-                    <Heading heading="03 - How I work"/>
+                    <Heading heading="03 - Workflow"/>
                     <HowIWork/>
-                    <Heading heading="04 - My stack"/>
+                    <Heading heading="04 - Capabilities"/>
                     <Stack/>
                     <Heading heading="05 - Find me else where" />
                     <Contact />

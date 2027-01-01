@@ -89,6 +89,10 @@
   font-family: "PixelifySans";
   src: url('/fonts/CozetteVector.ttf') format('truetype');
 }
+@font-face {
+  font-family: "minecraftTen";
+  src: url('/fonts/minecraftTen.ttf') format('truetype');
+}
 
 @theme {
   --font-Futura-EB: 'FuturaEB', sans-serif;
@@ -101,6 +105,7 @@
   --font-RasterForge: 'RasterForge',sans-serif;
   --font-PixelifySans: 'PixelifySans',sans-serif;
   --font-JetBrainsMono: 'JetBrainsMono',sans-serif;
+  --font-minecraftTen: 'minecraftTen',sans-serif;
 }
 
 :root {

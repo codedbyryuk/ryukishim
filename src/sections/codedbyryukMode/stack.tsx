@@ -113,10 +113,10 @@ export function Stack() {
         <section id="stack" className="w-full py-6 px-4 md:px-10 flex flex-col gap-8 border-b-3 border-b-[#141414]">
             <div>
                 <Reveal>
-                    <h2 className="text-[2.2rem] md:text-[3rem] font-PixelifySans font-bold text-[#F3933B]">Stack</h2>
+                    <h2 className="text-[2.2rem] md:text-[3rem] font-minecraftTen  text-[#F3933B]">Tech Stack</h2>
                 </Reveal>
-                <h3 className="text-[1.2rem] md:text-[1.6rem] font-Sans-DM text-[#141414]/80">
-                    What I build with, and what I can build for you.
+                <h3 className="text-[1rem] md:text-[1.6rem] font-Sans-DM text-[#141414]/80">
+                    Languages, frameworks, and infra I ship with.
                 </h3>
             </div>
             <Reveal delay={0.3}>

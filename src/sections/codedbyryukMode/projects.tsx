@@ -182,9 +182,9 @@ export function Projects() {
             <div className="flex flex-col gap-6">
                 <div>
                     <Reveal>
-                        <h2 className="text-[2.2rem] md:text-[3rem] font-PixelifySans font-bold text-[#F3933B]">Projects</h2>
+                        <h2 className="text-[2.2rem] md:text-[3rem] font-minecraftTen  text-[#F3933B]">Projects</h2>
                     </Reveal>
-                    <p className="text-[1.2rem] md:text-[1.6rem] font-Sans-DM text-[#141414]/80">Things I have built.</p>
+                    <p className="text-[1rem] md:text-[1.37rem] font-Sans-DM text-[#141414]/80">Tools, games, websites.</p>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-[#F3933B]/30 pb-3 font-mono text-[18px] text-[#F3933B]">
@@ -220,7 +220,7 @@ export function Projects() {
                     </button>
                     <div aria-live="polite" className="flex flex-1 flex-col gap-3 p-4 md:p-6 ">
                         <h3 className="font-PixelifySans text-3xl md:text-4xl text-[#F3933B] font-bold">{picked.title}</h3>
-                        <p className="max-w-[60ch] text-[1.3rem] font-Sans-DM text-[#141414] line-clamp-3">{picked.description}</p>
+                        <p className="max-w-[60ch] text-[1rem] md:text-[1.37rem] font-Sans-DM text-[#141414] line-clamp-3">{picked.description}</p>
                         <div className="flex text-[#141414] flex-wrap gap-1.5">
                             {picked.stack.map((t) => (
                                 <Tag key={t}>{t}</Tag>

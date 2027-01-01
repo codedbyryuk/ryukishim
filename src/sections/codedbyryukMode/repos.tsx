@@ -35,9 +35,9 @@ export function HowIWork() {
         <section id="how-i-work" className="w-full py-10 md:py-14 px-4 md:px-10 flex flex-col gap-10 border-b-3 border-b-[#141414] text-[#F3933B]">
             <div>
                 <Reveal>
-                    <h2 className="text-[2.2rem] md:text-[3rem] font-PixelifySans font-bold">How I work</h2>
+                    <h2 className="text-[2.2rem] md:text-[3rem] font-minecraftTen ">How I work</h2>
                 </Reveal>
-                <p className="text-[1.2rem] md:text-[1.6rem] font-Sans-DM text-[#141414]/80">
+                <p className="text-[1rem] md:text-[1.6rem] font-Sans-DM text-[#141414]/80">
                     From first message to launch. Pick a level.
                 </p>
             </div>
